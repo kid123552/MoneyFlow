@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyFlow VN - Ví Mèo Tài Chính Cá Nhân</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cute Rounded Vietnamese Fonts: Nunito & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Quicksand', 'Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cocoa: {
+                            50: '#FDF9F7',
+                            100: '#F7EFEA',
+                            200: '#EADFD8',
+                            300: '#D8C5BA',
+                            400: '#B59B8D',
+                            500: '#8D7466',
+                            600: '#7A5C4D',
+                            700: '#5E4539',
+                            800: '#46332A',
+                        },
+                        peach: {
+                            50: '#FFF6F5',
+                            100: '#FADAD8',
+                            200: '#F6BEBA',
+                            300: '#F29E99',
+                            400: '#EA817B',
+                            500: '#E87A75',
+                        },
+                        matcha: {
+                            50: '#F2F9F4',
+                            100: '#DCF0E3',
+                            400: '#7CC495',
+                            500: '#6BB384',
+                            600: '#52996B',
+                        },
+                        honey: {
+                            50: '#FEF9EC',
+                            100: '#FCEECC',
+                            400: '#E9B85B',
+                            500: '#D9A23B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Nền kem ấm kết hợp họa tiết SVG mặt mèo & trái tim nét nâu ấm #8D7466 tô hồng pastel #FADAD8 */
+        body {
+            background-color: #FFFDFB;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg opacity='0.24'%3E%3C!-- Mèo ở góc trên trái (0,0) --%3E%3Cg transform='translate(0, 0)'%3E%3Cpath d='M-15 6 L-12 -10 L-4 -3 Q0 -5 4 -3 L12 -10 L15 6 Q15 14 0 14 Q-15 14 -15 6 Z' fill='%23FFFFFF' stroke='%238D7466' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='-6' cy='4' rx='1.8' ry='2.3' fill='%238D7466'/%3E%3Cellipse cx='6' cy='4' rx='1.8' ry='2.3' fill='%238D7466'/%3E%3Cpath d='M-2.2 6.5 Q-1.1 8 0 6.5 Q1.1 8 2.2 6.5' fill='none' stroke='%238D7466' stroke-width='1.3' stroke-linecap='round'/%3E%3Cellipse cx='-9.5' cy='7' rx='2.5' ry='1.4' fill='%23FADAD8'/%3E%3Cellipse cx='9.5' cy='7' rx='2.5' ry='1.4' fill='%23FADAD8'/%3E%3Cpath d='M-13 5 L-17 4 M-13 7.5 L-17 8 M13 5 L17 4 M13 7.5 L17 8' stroke='%238D7466' stroke-width='1.2' stroke-linecap='round'/%3E%3C/g%3E%3C!-- Mèo ở góc trên phải (160,0) --%3E%3Cg transform='translate(160, 0)'%3E%3Cpath d='M-15 6 L-12 -10 L-4 -3 Q0 -5 4 -3 L12 -10 L15 6 Q15 14 0 14 Q-15 14 -15 6 Z' fill='%23FFFFFF' stroke='%238D7466' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='-6' cy='4' rx='1.8' ry='2.3' fill='%238D7466'/%3E%3Cellipse cx='6' cy='4' rx='1.8' ry='2.3' fill='%238D7466'/%3E%3Cpath d='M-2.2 6.5 Q-1.1 8 0 6.5 Q1.1 8 2.2 6.5' fill='none' stroke='%238D7466' stroke-width='1.3' stroke-linecap='round'/%3E%3Cellipse cx='-9.5' cy='7' rx='2.5' ry='1.4' fill='%23FADAD8'/%3E%3Cellipse cx='9.5' cy='7' rx='2.5' ry='1.4' fill='%23FADAD8'/%3E%3C/g%3E%3C!-- Mèo ở góc dưới trái (0,160) --%3E%3Cg transform='translate(0, 160)'%3E%3Cpath d='M-15 6 L-12 -10 L-4 -3 Q0 -5 4 -3 L12 -10 L15 6 Q15 14 0 14 Q-15 14 -15 6 Z' fill='%23FFFFFF' stroke='%238D7466' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/g%3E%3C!-- Mèo ở góc dưới phải (160,160) --%3E%3Cg transform='translate(160, 160)'%3E%3Cpath d='M-15 6 L-12 -10 L-4 -3 Q0 -5 4 -3 L12 -10 L15 6 Q15 14 0 14 Q-15 14 -15 6 Z' fill='%23FFFFFF' stroke='%238D7466' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/g%3E%3C!-- Mèo trung tâm (80,80) --%3E%3Cg transform='translate(80, 80)'%3E%3Cpath d='M-15 6 L-12 -10 L-4 -3 Q0 -5 4 -3 L12 -10 L15 6 Q15 14 0 14 Q-15 14 -15 6 Z' fill='%23FFFFFF' stroke='%238D7466' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cellipse cx='-6' cy='4' rx='1.8' ry='2.3' fill='%238D7466'/%3E%3Cellipse cx='6' cy='4' rx='1.8' ry='2.3' fill='%238D7466'/%3E%3Cpath d='M-2.2 6.5 Q-1.1 8 0 6.5 Q1.1 8 2.2 6.5' fill='none' stroke='%238D7466' stroke-width='1.3' stroke-linecap='round'/%3E%3Cellipse cx='-9.5' cy='7' rx='2.5' ry='1.4' fill='%23FADAD8'/%3E%3Cellipse cx='9.5' cy='7' rx='2.5' ry='1.4' fill='%23FADAD8'/%3E%3Cpath d='M-13 5 L-17 4 M-13 7.5 L-17 8 M13 5 L17 4 M13 7.5 L17 8' stroke='%238D7466' stroke-width='1.2' stroke-linecap='round'/%3E%3C/g%3E%3C!-- Trái tim xen kẽ (80,0) & (80,160) --%3E%3Cpath d='M80 7 C77 2 71 3 71 8 C71 12 80 17 80 17 C80 17 89 12 89 8 C89 3 83 2 80 7 Z' fill='%23FADAD8' stroke='%238D7466' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M80 167 C77 162 71 163 71 168 C71 172 80 177 80 177 C80 177 89 172 89 168 C89 163 83 162 80 167 Z' fill='%23FADAD8' stroke='%238D7466' stroke-width='1.5' stroke-linejoin='round'/%3E%3C!-- Trái tim xen kẽ (0,80) & (160,80) --%3E%3Cpath d='M0 76 C-3 71 -9 72 -9 77 C-9 81 0 86 0 86 C0 86 9 81 9 77 C9 72 3 71 0 76 Z' fill='%23FADAD8' stroke='%238D7466' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M160 76 C157 71 151 72 151 77 C151 81 160 86 160 86 C160 86 169 81 169 77 C169 72 163 71 160 76 Z' fill='%23FADAD8' stroke='%238D7466' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 160px 160px;
+            color: #46332A;
+        }
+
+        /* Thanh cuộn mềm mại tông nâu ca cao */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8C5BA;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8D7466;
+        }
+
+        /* Card Kawaii chuẩn bo góc 22px, viền nâu sữa, đổ bóng ấm */
+        .kawaii-card {
+            background-color: #FFFFFF;
+            border: 1.5px solid #EADFD8;
+            border-radius: 22px;
+            box-shadow: 0 6px 20px -4px rgba(141, 116, 102, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tab-active {
+            background-color: #FADAD8;
+            color: #5E4539;
+            font-weight: 800;
+            box-shadow: 0 3px 10px -2px rgba(242, 158, 153, 0.45);
+        }
+
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-peach-100 selection:text-cocoa-700">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Confirm / Custom Dialog Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-cocoa-800/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[24px] max-w-md w-full p-6 shadow-2xl border-2 border-cocoa-200 transform transition-all">
+            <div class="flex items-center gap-3 text-cocoa-600 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-peach-100 flex items-center justify-center shrink-0 border border-cocoa-200">
+                    <!-- Icon mèo ngạc nhiên -->
+                    <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                        <path d="M5 19L8 6L14 11C15.3 10.6 16.7 10.6 18 11L24 6L27 19C27 25 22 27 16 27C10 27 5 25 5 19Z" fill="#FFFDFB" stroke="#7A5C4D" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="11.5" cy="17.5" r="1.6" fill="#7A5C4D"/>
+                        <circle cx="20.5" cy="17.5" r="1.6" fill="#7A5C4D"/>
+                        <circle cx="16" cy="21" r="1.8" fill="#F29E99" stroke="#7A5C4D" stroke-width="1.3"/>
+                    </svg>
+                </div>
+                <h3 id="confirm-title" class="text-lg font-extrabold font-display text-cocoa-700">Xác nhận thao tác</h3>
+            </div>
+            <p id="confirm-message" class="text-cocoa-500 text-sm mb-6 leading-relaxed font-medium">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+            <div class="flex justify-end gap-3">
+                <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-2xl text-sm font-bold text-cocoa-600 bg-cocoa-50 hover:bg-cocoa-100 border border-cocoa-200 transition">Hủy bỏ</button>
+                <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-peach-500 hover:bg-peach-400 shadow-sm transition">Đồng ý nhé</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Layout -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
+        
+        <!-- Desktop Sidebar Navigation -->
+        <aside class="hidden lg:flex lg:flex-col lg:w-68 lg:w-64 lg:fixed lg:inset-y-0 bg-white/95 backdrop-blur-md border-r-2 border-cocoa-200/80 z-30">
+            <!-- Logo Mèo Thần Tài Giữ Ví -->
+            <div class="flex items-center gap-3 px-5 h-18 py-3.5 border-b border-cocoa-100">
+                <div class="w-11 h-11 rounded-2xl bg-peach-100 border-2 border-cocoa-500 flex items-center justify-center shadow-sm shrink-0">
+                    <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none">
+                        <!-- Tai & Đầu mèo -->
+                        <path d="M6 23L9.5 8L17 13.5C19 13 21 13 23 13.5L30.5 8L34 23C34 30.5 28 33 20 33C12 33 6 30.5 6 23Z" fill="#FFFDFB" stroke="#7A5C4D" stroke-width="2.2" stroke-linejoin="round"/>
+                        <!-- Tai trong màu hồng đào -->
+                        <path d="M10.5 11.5L9.2 17L14 14.5Z" fill="#FADAD8"/>
+                        <path d="M29.5 11.5L30.8 17L26 14.5Z" fill="#FADAD8"/>
+                        <!-- Mắt tròn -->
+                        <ellipse cx="14" cy="21" rx="2" ry="2.5" fill="#7A5C4D"/>
+                        <ellipse cx="26" cy="21" rx="2" ry="2.5" fill="#7A5C4D"/>
+                        <circle cx="13.4" cy="20.2" r="0.7" fill="#FFFFFF"/>
+                        <circle cx="25.4" cy="20.2" r="0.7" fill="#FFFFFF"/>
+                        <!-- Má hồng phấn -->
+                        <ellipse cx="10.5" cy="24.5" rx="2.8" ry="1.6" fill="#FADAD8"/>
+                        <ellipse cx="29.5" cy="24.5" rx="2.8" ry="1.6" fill="#FADAD8"/>
+                        <!-- Miệng chữ w -->
+                        <path d="M17.5 24Q18.7 26 20 24Q21.3 26 22.5 24" stroke="#7A5C4D" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                        <!-- Đồng xu vàng nhỏ trên trán -->
+                        <circle cx="20" cy="16.5" r="2.3" fill="#E9B85B" stroke="#7A5C4D" stroke-width="1.2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1">
+                        <span class="font-extrabold font-display text-lg tracking-tight text-cocoa-700">MoneyFlow</span>
+                        <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-peach-100 text-cocoa-700 border border-peach-200">Mèo</span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-cocoa-400">Sổ chi tiêu đáng yêu</p>
+                </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <div class="p-4">
+                <button onclick="openTransactionModal()" class="w-full py-3 px-4 bg-cocoa-600 hover:bg-cocoa-700 active:scale-[0.98] text-white font-extrabold rounded-2xl shadow-md shadow-cocoa-500/20 flex items-center justify-center gap-2 transition">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 8v8M8 12h8"/>
+                    </svg>
+                    <span>Ghi chép thu chi</span>
+                </button>
+            </div>
+
+            <!-- Nav Links with Custom Cute Icons -->
+            <nav class="flex-1 px-3 space-y-1.5 overflow-y-auto">
+                <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-cocoa-600 hover:bg-cocoa-50 transition tab-active">
+                    <span class="w-7 h-7 rounded-xl bg-white/80 flex items-center justify-center border border-cocoa-200/70">
+                        <svg class="w-4 h-4 text-cocoa-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 13L6 5L10 8.5C11.3 8 12.7 8 14 8.5L18 5L20 13C20 18 16.5 20 12 20C7.5 20 4 18 4 13Z"/>
+                            <circle cx="9.5" cy="13" r="1" fill="currentColor"/>
+                            <circle cx="14.5" cy="13" r="1" fill="currentColor"/>
+                        </svg>
+                    </span>
+                    <span>Tổng quan & Báo cáo</span>
+                </button>
+
+                <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-cocoa-600 hover:bg-cocoa-50 transition">
+                    <span class="w-7 h-7 rounded-xl bg-white/80 flex items-center justify-center border border-cocoa-200/70">
+                        <svg class="w-4 h-4 text-cocoa-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="3" width="16" height="18" rx="4"/>
+                            <path d="M8 8h8M8 12h6M8 16h4"/>
+                            <path d="M16 15.5c-.8-1-2.2-.8-2.2.3 0 1 2.2 2.2 2.2 2.2s2.2-1.2 2.2-2.2c0-1.1-1.4-1.3-2.2-.3z" fill="#F29E99" stroke="none"/>
+                        </svg>
+                    </span>
+                    <span>Sổ giao dịch</span>
+                </button>
+
+                <button onclick="switchTab('budgets')" data-nav="budgets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-cocoa-600 hover:bg-cocoa-50 transition">
+                    <span class="w-7 h-7 rounded-xl bg-white/80 flex items-center justify-center border border-cocoa-200/70">
+                        <svg class="w-4 h-4 text-cocoa-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FADAD8"/>
+                        </svg>
+                    </span>
+                    <span>Ngân sách tiêu dùng</span>
+                </button>
+
+                <button onclick="switchTab('wallets')" data-nav="wallets" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-cocoa-600 hover:bg-cocoa-50 transition">
+                    <span class="w-7 h-7 rounded-xl bg-white/80 flex items-center justify-center border border-cocoa-200/70">
+                        <svg class="w-4 h-4 text-cocoa-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="6" width="18" height="13" rx="4"/>
+                            <path d="M3 10h18"/>
+                            <circle cx="16" cy="14.5" r="1.5" fill="#F29E99" stroke="none"/>
+                        </svg>
+                    </span>
+                    <span>Ví của tôi</span>
+                </button>
+
+                <button onclick="switchTab('settings')" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-cocoa-600 hover:bg-cocoa-50 transition">
+                    <span class="w-7 h-7 rounded-xl bg-white/80 flex items-center justify-center border border-cocoa-200/70">
+                        <svg class="w-4 h-4 text-cocoa-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+                            <path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
+                        </svg>
+                    </span>
+                    <span>Sao lưu & Dữ liệu</span>
+                </button>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="p-4 border-t border-cocoa-100">
+                <div class="bg-cocoa-50/90 rounded-2xl p-3.5 text-xs text-cocoa-500 border border-cocoa-200/70">
+                    <div class="flex items-center justify-between font-extrabold text-cocoa-700 mb-1">
+                        <span>🐾 Ví Mèo Tự Động Lưu</span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-matcha-500 animate-pulse"></span>
+                    </div>
+                    <p class="leading-relaxed">Mọi khoản thu chi được cất giữ an toàn ngay trên trình duyệt của bạn.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Wrapper -->
+        <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-24 lg:pb-10">
+            
+            <!-- Sticky Top Bar -->
+            <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b-2 border-cocoa-200/70 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <!-- Mobile Brand -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <div class="w-9 h-9 rounded-2xl bg-peach-100 border-2 border-cocoa-500 flex items-center justify-center">
+                        <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none">
+                            <path d="M6 23L9.5 8L17 13.5C19 13 21 13 23 13.5L30.5 8L34 23C34 30.5 28 33 20 33C12 33 6 30.5 6 23Z" fill="#FFFDFB" stroke="#7A5C4D" stroke-width="2.4" stroke-linejoin="round"/>
+                            <ellipse cx="14" cy="21" rx="2" ry="2.5" fill="#7A5C4D"/>
+                            <ellipse cx="26" cy="21" rx="2" ry="2.5" fill="#7A5C4D"/>
+                            <path d="M17.5 24Q18.7 26 20 24Q21.3 26 22.5 24" stroke="#7A5C4D" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="font-extrabold font-display text-base text-cocoa-700">MoneyFlow</span>
+                </div>
+
+                <!-- Page Title (Desktop) -->
+                <div class="hidden lg:flex items-center gap-2">
+                    <h1 id="page-title" class="text-lg font-extrabold font-display text-cocoa-700">Tổng quan tài chính</h1>
+                    <span class="text-peach-400 text-sm">♥</span>
+                </div>
+
+                <!-- Global Controls: Wallet Selector & Month Selector -->
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                    <!-- Wallet Filter Dropdown -->
+                    <div class="relative">
+                        <select id="global-wallet-filter" onchange="handleGlobalFilterChange()" class="appearance-none bg-cocoa-50 hover:bg-cocoa-100 text-cocoa-700 text-xs sm:text-sm font-bold rounded-2xl pl-3.5 pr-8 py-2 border-2 border-cocoa-200 focus:outline-none focus:border-peach-300 cursor-pointer transition max-w-[155px] sm:max-w-[215px] truncate">
+                            <option value="all">🐾 Tất cả ví</option>
+                        </select>
+                        <svg class="w-4 h-4 text-cocoa-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </div>
+
+                    <!-- Month Filter -->
+                    <div class="relative">
+                        <input type="month" id="global-month-filter" onchange="handleGlobalFilterChange()" class="bg-cocoa-50 hover:bg-cocoa-100 text-cocoa-700 text-xs sm:text-sm font-bold rounded-2xl px-3 py-1.5 border-2 border-cocoa-200 focus:outline-none focus:border-peach-300 cursor-pointer transition">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Container -->
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+                <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+                <section id="view-dashboard" class="view-section space-y-6">
+                    <!-- Summary Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <!-- Total Balance Card (Warm Cocoa & Pastel Peach Accent) -->
+                        <div class="bg-gradient-to-br from-cocoa-600 to-cocoa-700 rounded-[24px] p-5 text-white shadow-lg shadow-cocoa-600/15 relative overflow-hidden border-2 border-cocoa-500">
+                            <!-- Cute Cat Watermark SVG -->
+                            <div class="absolute -right-2 -bottom-2 opacity-15 pointer-events-none">
+                                <svg class="w-24 h-24" viewBox="0 0 40 40" fill="none">
+                                    <path d="M6 23L9.5 8L17 13.5C19 13 21 13 23 13.5L30.5 8L34 23C34 30.5 28 33 20 33C12 33 6 30.5 6 23Z" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span id="stat-balance-label" class="text-peach-100 text-xs font-bold uppercase tracking-wider">Tổng số dư hiện tại</span>
+                                <span class="p-2 bg-white/15 rounded-2xl">
+                                    <svg class="w-4 h-4 text-peach-100" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div id="stat-total-balance" class="text-2xl font-extrabold font-display tracking-tight truncate">0 ₫</div>
+                            <div id="stat-wallet-count" class="text-xs text-peach-100/90 mt-2 flex items-center gap-1 font-semibold">
+                                <span>Đang tính trên 4 ví</span>
+                            </div>
+                        </div>
+
+                        <!-- Monthly Income (Soft Matcha Green) -->
+                        <div class="kawaii-card p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-cocoa-500 text-xs font-extrabold uppercase tracking-wider">Thu nhập tháng này</span>
+                                <span class="w-9 h-9 bg-matcha-50 text-matcha-600 rounded-2xl flex items-center justify-center border border-matcha-100">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 19V5M5 12l7-7 7 7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div id="stat-month-income" class="text-2xl font-extrabold font-display text-matcha-600 truncate">+0 ₫</div>
+                            <div class="text-xs text-cocoa-400 mt-2 font-medium">Không tính chuyển ví nội bộ</div>
+                        </div>
+
+                        <!-- Monthly Expense (Coral Peach) -->
+                        <div class="kawaii-card p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-cocoa-500 text-xs font-extrabold uppercase tracking-wider">Chi tiêu tháng này</span>
+                                <span class="w-9 h-9 bg-peach-50 text-peach-500 rounded-2xl flex items-center justify-center border border-peach-100">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 5v14M19 12l-7 7-7-7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div id="stat-month-expense" class="text-2xl font-extrabold font-display text-peach-500 truncate">-0 ₫</div>
+                            <div class="text-xs text-cocoa-400 mt-2 font-medium">Không tính chuyển ví nội bộ</div>
+                        </div>
+
+                        <!-- Net Cashflow -->
+                        <div class="kawaii-card p-5">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-cocoa-500 text-xs font-extrabold uppercase tracking-wider">Chênh lệch Thu - Chi</span>
+                                <span class="w-9 h-9 bg-honey-50 text-honey-500 rounded-2xl flex items-center justify-center border border-honey-100">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M8.5 14s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div id="stat-month-net" class="text-2xl font-extrabold font-display text-cocoa-700 truncate">0 ₫</div>
+                            <div id="stat-saving-rate" class="text-xs text-cocoa-500 mt-2 font-semibold">Tỷ lệ tích lũy: 0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Expense Structure Donut Chart -->
+                        <div class="lg:col-span-5 kawaii-card p-5 flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="font-extrabold font-display text-cocoa-700 text-base">Cơ cấu chi tiêu</h3>
+                                    <p class="text-xs text-cocoa-400 font-medium">Phân bổ theo danh mục trong tháng</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-peach-50 text-peach-500 text-xs font-bold border border-peach-100">♥ Chi tiết</span>
+                            </div>
+                            <div class="relative flex-1 min-h-[250px] flex items-center justify-center">
+                                <canvas id="expenseDonutChart"></canvas>
+                                <div id="donut-empty-state" class="hidden text-center text-cocoa-400 py-8">
+                                    <div class="mx-auto mb-2 flex justify-center">
+                                        <svg class="w-14 h-14" viewBox="0 0 48 48" fill="none">
+                                            <path d="M9 28L13 11L21 17C23 16.4 25 16.4 27 17L35 11L39 28C39 36 32.5 39 24 39C15.5 39 9 36 9 28Z" fill="#FFFDFB" stroke="#8D7466" stroke-width="2.2" stroke-linejoin="round"/>
+                                            <path d="M16 25Q18 23 20 25M28 25Q30 23 32 25" stroke="#8D7466" stroke-width="2" stroke-linecap="round"/>
+                                            <path d="M21 29Q22.5 31 24 29Q25.5 31 27 29" stroke="#8D7466" stroke-width="1.8" stroke-linecap="round"/>
+                                            <ellipse cx="14" cy="29" rx="3" ry="1.8" fill="#FADAD8"/>
+                                            <ellipse cx="34" cy="29" rx="3" ry="1.8" fill="#FADAD8"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-sm font-bold text-cocoa-500">Meow~ Tháng này chưa tiêu gì nè!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Income vs Expense Bar Chart -->
+                        <div class="lg:col-span-7 kawaii-card p-5 flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="font-extrabold font-display text-cocoa-700 text-base">Xu hướng Thu - Chi (6 tháng gần nhất)</h3>
+                                    <p class="text-xs text-cocoa-400 font-medium">So sánh dòng tiền thực tế qua các tháng</p>
+                                </div>
+                            </div>
+                            <div class="relative flex-1 min-h-[250px]">
+                                <canvas id="cashflowBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row: Active Budgets Preview & Recent Transactions -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Top Budgets -->
+                        <div class="lg:col-span-5 kawaii-card p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-extrabold font-display text-cocoa-700 text-base">🐾 Ngân sách nổi bật</h3>
+                                <button onclick="switchTab('budgets')" class="text-xs font-extrabold text-cocoa-600 hover:text-peach-500 flex items-center gap-1 bg-cocoa-50 px-3 py-1.5 rounded-full transition">
+                                    <span>Xem tất cả</span>
+                                    <span>→</span>
+                                </button>
+                            </div>
+                            <div id="dashboard-budgets-list" class="space-y-4">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="lg:col-span-7 kawaii-card p-5">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-extrabold font-display text-cocoa-700 text-base">✨ Giao dịch gần đây</h3>
+                                <button onclick="switchTab('transactions')" class="text-xs font-extrabold text-cocoa-600 hover:text-peach-500 flex items-center gap-1 bg-cocoa-50 px-3 py-1.5 rounded-full transition">
+                                    <span>Sổ giao dịch</span>
+                                    <span>→</span>
+                                </button>
+                            </div>
+                            <div id="dashboard-recent-tx" class="divide-y divide-cocoa-100">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 2: TRANSACTIONS ==================== -->
+                <section id="view-transactions" class="view-section hidden space-y-5">
+                    <!-- Filter & Search Bar -->
+                    <div class="kawaii-card p-4 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                        <!-- Search Input -->
+                        <div class="relative flex-1">
+                            <svg class="w-4 h-4 text-cocoa-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="M20 20l-3.5-3.5"/>
+                            </svg>
+                            <input type="text" id="tx-search-input" oninput="renderTransactionsView()" placeholder="Tìm theo ghi chú, danh mục, số tiền..." class="w-full pl-10 pr-4 py-2 bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl text-sm font-medium text-cocoa-700 placeholder:text-cocoa-400 focus:outline-none focus:border-peach-300 focus:bg-white transition">
+                        </div>
+
+                        <!-- Type & Category Filters -->
+                        <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                            <select id="tx-type-filter" onchange="renderTransactionsView()" class="bg-cocoa-50/70 border-2 border-cocoa-200 text-cocoa-700 text-sm font-bold rounded-2xl px-3 py-2 focus:outline-none focus:border-peach-300">
+                                <option value="all">Tất cả loại</option>
+                                <option value="expense">Chi tiêu (-)</option>
+                                <option value="income">Thu nhập (+)</option>
+                                <option value="transfer">Chuyển ví (⇄)</option>
+                            </select>
+
+                            <select id="tx-category-filter" onchange="renderTransactionsView()" class="bg-cocoa-50/70 border-2 border-cocoa-200 text-cocoa-700 text-sm font-bold rounded-2xl px-3 py-2 focus:outline-none focus:border-peach-300">
+                                <option value="all">Tất cả danh mục</option>
+                            </select>
+
+                            <button onclick="openTransactionModal()" class="hidden sm:flex items-center gap-1.5 bg-cocoa-600 hover:bg-cocoa-700 text-white text-sm font-extrabold px-4 py-2 rounded-2xl shadow-sm transition shrink-0">
+                                <span>+ Ghi chép</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Summary Strip for Filtered Transactions -->
+                    <div id="tx-filtered-summary" class="kawaii-card grid grid-cols-3 gap-3 p-4 text-center">
+                        <div>
+                            <div class="text-[11px] uppercase font-extrabold text-cocoa-400">Tổng thu (lọc)</div>
+                            <div id="tx-sum-in" class="text-sm sm:text-base font-extrabold font-display text-matcha-600 mt-0.5">+0 ₫</div>
+                        </div>
+                        <div class="border-x border-cocoa-100">
+                            <div class="text-[11px] uppercase font-extrabold text-cocoa-400">Tổng chi (lọc)</div>
+                            <div id="tx-sum-out" class="text-sm sm:text-base font-extrabold font-display text-peach-500 mt-0.5">-0 ₫</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] uppercase font-extrabold text-cocoa-400">Số giao dịch</div>
+                            <div id="tx-sum-count" class="text-sm sm:text-base font-extrabold font-display text-cocoa-700 mt-0.5">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Grouped Transactions List -->
+                    <div id="transactions-grouped-container" class="space-y-4">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 3: BUDGETS ==================== -->
+                <section id="view-budgets" class="view-section hidden space-y-6">
+                    <!-- Header Banner -->
+                    <div class="kawaii-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold font-display text-cocoa-700">Ngân sách chi tiêu tháng <span id="budget-month-label" class="text-peach-500"></span></h2>
+                            <p class="text-sm text-cocoa-500 mt-0.5 font-medium">Đặt hạn mức xinh xắn và nhận gợi ý chi tiêu mỗi ngày để ví mèo luôn rủng rỉnh nhé!</p>
+                        </div>
+                        <button onclick="openBudgetModal()" class="inline-flex items-center justify-center gap-2 bg-cocoa-600 hover:bg-cocoa-700 text-white text-sm font-extrabold px-5 py-2.5 rounded-2xl shadow-sm transition shrink-0">
+                            <span>+ Tạo ngân sách mới</span>
+                        </button>
+                    </div>
+
+                    <!-- Budgets Grid -->
+                    <div id="budgets-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 4: WALLETS ==================== -->
+                <section id="view-wallets" class="view-section hidden space-y-6">
+                    <!-- Header Actions -->
+                    <div class="kawaii-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-extrabold font-display text-cocoa-700">Danh sách ví của bạn</h2>
+                            <p class="text-sm text-cocoa-500 mt-0.5 font-medium">Quản lý tiền mặt, tài khoản ngân hàng, ví điện tử và heo đất tiết kiệm.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <button onclick="openTransactionModal('transfer')" class="inline-flex items-center gap-2 bg-peach-100 hover:bg-peach-200 text-cocoa-700 text-sm font-extrabold px-4 py-2.5 rounded-2xl border border-peach-200 transition">
+                                <span>⇄ Chuyển tiền giữa ví</span>
+                            </button>
+                            <button onclick="openWalletModal()" class="inline-flex items-center gap-2 bg-cocoa-600 hover:bg-cocoa-700 text-white text-sm font-extrabold px-4 py-2.5 rounded-2xl shadow-sm transition">
+                                <span>+ Thêm ví mới</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Wallets Grid -->
+                    <div id="wallets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Rendered by JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== VIEW 5: SETTINGS & BACKUP ==================== -->
+                <section id="view-settings" class="view-section hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Export / Import Backup -->
+                        <div class="kawaii-card p-6 space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-matcha-50 text-matcha-600 border border-matcha-100 flex items-center justify-center">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v12m0 0l-4-4m4 4l4-4"/>
+                                    <path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold font-display text-cocoa-700">Sao lưu & Xuất báo cáo</h3>
+                                <p class="text-sm text-cocoa-500 mt-1 font-medium">Tải xuống toàn bộ dữ liệu để sao lưu hoặc mở trực tiếp bằng Excel / Google Sheets.</p>
+                            </div>
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button onclick="exportJSON()" class="flex-1 py-2.5 px-4 bg-cocoa-600 hover:bg-cocoa-700 text-white text-sm font-extrabold rounded-2xl flex items-center justify-center gap-2 transition">
+                                    <span>Xuất sao lưu (.JSON)</span>
+                                </button>
+                                <button onclick="exportCSV()" class="flex-1 py-2.5 px-4 bg-matcha-500 hover:bg-matcha-600 text-white text-sm font-extrabold rounded-2xl flex items-center justify-center gap-2 transition">
+                                    <span>Xuất Excel (.CSV)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Restore from JSON -->
+                        <div class="kawaii-card p-6 space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-peach-50 text-peach-500 border border-peach-100 flex items-center justify-center">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 15V3m0 0l-4 4m4-4l4 4"/>
+                                    <path d="M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold font-display text-cocoa-700">Khôi phục từ bản sao lưu</h3>
+                                <p class="text-sm text-cocoa-500 mt-1 font-medium">Nhập tệp sao lưu định dạng <code class="bg-cocoa-50 px-1.5 py-0.5 rounded-lg text-xs border border-cocoa-200">.json</code> đã xuất trước đó để khôi phục toàn bộ ví và giao dịch.</p>
+                            </div>
+                            <div class="pt-2">
+                                <label class="w-full py-2.5 px-4 bg-peach-100 hover:bg-peach-200 text-cocoa-700 text-sm font-extrabold rounded-2xl flex items-center justify-center gap-2 cursor-pointer transition border border-peach-200">
+                                    <span>📂 Chọn tệp JSON để khôi phục</span>
+                                    <input type="file" id="import-json-input" accept=".json" onchange="importJSON(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Sample Data & Reset -->
+                        <div class="md:col-span-2 kawaii-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-honey-50 text-honey-500 border border-honey-100 flex items-center justify-center shrink-0">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                        <path d="M3 3v5h5"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-extrabold font-display text-cocoa-700">Quản lý dữ liệu mẫu & Làm mới</h3>
+                                    <p class="text-sm text-cocoa-500 mt-1 font-medium">Nạp lại bộ dữ liệu mẫu tiếng Việt để trải nghiệm hoặc xóa sạch toàn bộ để bắt đầu ghi chép từ đầu.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5 shrink-0">
+                                <button onclick="confirmResetSample()" class="py-2.5 px-4 bg-cocoa-50 hover:bg-cocoa-100 text-cocoa-700 border border-cocoa-200 text-sm font-extrabold rounded-2xl transition">
+                                    Nạp lại dữ liệu mẫu
+                                </button>
+                                <button onclick="confirmClearAllData()" class="py-2.5 px-4 bg-peach-500 hover:bg-peach-400 text-white text-sm font-extrabold rounded-2xl transition">
+                                    Xóa sạch dữ liệu
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t-2 border-cocoa-200 z-30 px-2 py-1.5 flex items-center justify-around">
+        <button onclick="switchTab('dashboard')" data-nav="dashboard" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[11px] font-bold text-cocoa-500 tab-active">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 13L6 5L10 8.5C11.3 8 12.7 8 14 8.5L18 5L20 13C20 18 16.5 20 12 20C7.5 20 4 18 4 13Z"/>
+            </svg>
+            <span>Tổng quan</span>
+        </button>
+        <button onclick="switchTab('transactions')" data-nav="transactions" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[11px] font-bold text-cocoa-500">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="4"/>
+                <path d="M8 8h8M8 12h6M8 16h4"/>
+            </svg>
+            <span>Sổ thu chi</span>
+        </button>
+        <!-- Center Floating Add Button -->
+        <button onclick="openTransactionModal()" class="w-13 h-13 w-12 h-12 -mt-6 rounded-full bg-cocoa-600 border-2 border-white text-white shadow-lg shadow-cocoa-600/30 flex items-center justify-center active:scale-95 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                <path d="M12 6v12M6 12h12"/>
+            </svg>
+        </button>
+        <button onclick="switchTab('budgets')" data-nav="budgets" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[11px] font-bold text-cocoa-500">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FADAD8"/>
+            </svg>
+            <span>Ngân sách</span>
+        </button>
+        <button onclick="switchTab('wallets')" data-nav="wallets" class="nav-btn flex flex-col items-center gap-0.5 py-1.5 px-3 rounded-2xl text-[11px] font-bold text-cocoa-500">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <rect x="3" y="6" width="18" height="13" rx="4"/>
+                <path d="M3 10h18"/>
+            </svg>
+            <span>Ví & Khác</span>
+        </button>
+    </nav>
+
+    <!-- Mobile Quick Settings Floating Pill -->
+    <div id="mobile-settings-bar" class="lg:hidden hidden fixed bottom-18 bottom-20 right-4 z-20">
+        <button onclick="switchTab('settings')" class="bg-cocoa-700 text-white text-xs font-extrabold px-4 py-2 rounded-full shadow-lg border border-peach-200 flex items-center gap-1.5">
+            <span>💾 Sao lưu / Dữ liệu</span>
+        </button>
+    </div>
+
+    <!-- ==================== MODAL 1: ADD / EDIT TRANSACTION ==================== -->
+    <div id="transaction-modal" class="fixed inset-0 z-50 hidden bg-cocoa-800/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-[28px] sm:rounded-[26px] max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border-2 border-cocoa-200">
+            <!-- Header -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur-sm px-6 py-4 border-b border-cocoa-100 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                    <span class="text-peach-400">🐾</span>
+                    <h3 id="tx-modal-title" class="text-lg font-extrabold font-display text-cocoa-700">Thêm giao dịch mới</h3>
+                </div>
+                <button onclick="closeModal('transaction-modal')" class="w-8 h-8 rounded-full bg-cocoa-50 hover:bg-peach-100 text-cocoa-600 flex items-center justify-center font-bold transition">
+                    ✕
+                </button>
+            </div>
+
+            <form id="tx-form" onsubmit="saveTransaction(event)" class="p-6 space-y-5">
+                <input type="hidden" id="tx-id">
+
+                <!-- Transaction Type Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-cocoa-50 rounded-2xl border border-cocoa-200/70">
+                    <button type="button" onclick="setTxType('expense')" id="tx-type-btn-expense" class="py-2 rounded-xl text-sm font-extrabold transition bg-white text-peach-500 shadow-sm">
+                        Chi tiêu
+                    </button>
+                    <button type="button" onclick="setTxType('income')" id="tx-type-btn-income" class="py-2 rounded-xl text-sm font-extrabold transition text-cocoa-500 hover:text-cocoa-700">
+                        Thu nhập
+                    </button>
+                    <button type="button" onclick="setTxType('transfer')" id="tx-type-btn-transfer" class="py-2 rounded-xl text-sm font-extrabold transition text-cocoa-500 hover:text-cocoa-700">
+                        Chuyển ví
+                    </button>
+                </div>
+                <input type="hidden" id="tx-type" value="expense">
+
+                <!-- Amount Input with Quick Buttons -->
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Số tiền (VNĐ)</label>
+                    <div class="relative">
+                        <input type="text" id="tx-amount" inputmode="numeric" required placeholder="0" oninput="formatAmountInput(this)" class="w-full text-2xl sm:text-3xl font-extrabold font-display text-cocoa-700 bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-4 py-3 pr-12 focus:outline-none focus:border-peach-300 focus:bg-white transition">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-lg font-extrabold text-cocoa-400">₫</span>
+                    </div>
+                    <!-- Quick Amount Multipliers & Presets -->
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" onclick="appendZeros(3)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl transition">+000</button>
+                        <button type="button" onclick="appendZeros(5)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl transition">+00.000</button>
+                        <button type="button" onclick="addQuickAmount(50000)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl transition">+50k</button>
+                        <button type="button" onclick="addQuickAmount(100000)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl transition">+100k</button>
+                        <button type="button" onclick="addQuickAmount(500000)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl transition">+500k</button>
+                    </div>
+                </div>
+
+                <!-- Wallet Selection -->
+                <div id="tx-wallet-standard-group">
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Chọn ví</label>
+                    <select id="tx-wallet" required class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                    </select>
+                </div>
+
+                <div id="tx-wallet-transfer-group" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Từ ví nguồn</label>
+                        <select id="tx-from-wallet" class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Đến ví đích</label>
+                        <select id="tx-to-wallet" class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Category Selection -->
+                <div id="tx-category-group">
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-2">Danh mục dễ thương</label>
+                    <div id="tx-category-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-52 overflow-y-auto p-1">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <input type="hidden" id="tx-category" required>
+                </div>
+
+                <!-- Date & Note -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Ngày giao dịch</label>
+                        <input type="date" id="tx-date" required class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Ghi chú</label>
+                        <input type="text" id="tx-note" placeholder="VD: Trà sữa, Cơm trưa..." class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-medium text-cocoa-700 focus:outline-none focus:border-peach-300">
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeModal('transaction-modal')" class="flex-1 py-3 rounded-2xl text-sm font-extrabold text-cocoa-600 bg-cocoa-50 hover:bg-cocoa-100 border border-cocoa-200 transition">Hủy</button>
+                    <button type="submit" class="w-2/3 py-3 rounded-2xl text-sm font-extrabold text-white bg-cocoa-600 hover:bg-cocoa-700 shadow-md shadow-cocoa-500/20 transition">♥ Lưu giao dịch</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: ADD / EDIT WALLET ==================== -->
+    <div id="wallet-modal" class="fixed inset-0 z-50 hidden bg-cocoa-800/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[26px] max-w-md w-full shadow-2xl border-2 border-cocoa-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-cocoa-100 flex items-center justify-between">
+                <h3 id="wallet-modal-title" class="text-lg font-extrabold font-display text-cocoa-700">Thêm ví mới</h3>
+                <button onclick="closeModal('wallet-modal')" class="w-8 h-8 rounded-full bg-cocoa-50 hover:bg-peach-100 text-cocoa-600 flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+            <form id="wallet-form" onsubmit="saveWallet(event)" class="p-6 space-y-4">
+                <input type="hidden" id="wallet-id">
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Tên ví</label>
+                    <input type="text" id="wallet-name" required placeholder="VD: Ví Mèo Tiền Mặt, Techcombank..." class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Loại ví</label>
+                    <select id="wallet-type" class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                        <option value="cash">💵 Tiền mặt</option>
+                        <option value="bank">🏦 Tài khoản Ngân hàng</option>
+                        <option value="ewallet">📱 Ví điện tử (MoMo, ZaloPay...)</option>
+                        <option value="saving">🐷 Heo đất tiết kiệm</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label id="wallet-balance-label" class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Số dư hiện tại (VNĐ)</label>
+                    <input type="text" id="wallet-balance" inputmode="numeric" required placeholder="0" oninput="formatAmountInput(this, true)" class="w-full text-lg font-extrabold font-display text-cocoa-700 bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 focus:outline-none focus:border-peach-300">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Tông màu thẻ ví</label>
+                    <div class="flex gap-3" id="wallet-color-picker">
+                        <button type="button" data-color="cocoa" onclick="selectWalletColor('cocoa')" class="w-8 h-8 rounded-full bg-cocoa-600 ring-2 ring-offset-2 ring-cocoa-700"></button>
+                        <button type="button" data-color="peach" onclick="selectWalletColor('peach')" class="w-8 h-8 rounded-full bg-peach-400"></button>
+                        <button type="button" data-color="matcha" onclick="selectWalletColor('matcha')" class="w-8 h-8 rounded-full bg-matcha-500"></button>
+                        <button type="button" data-color="honey" onclick="selectWalletColor('honey')" class="w-8 h-8 rounded-full bg-honey-400"></button>
+                        <button type="button" data-color="lavender" onclick="selectWalletColor('lavender')" class="w-8 h-8 rounded-full bg-purple-400"></button>
+                        <button type="button" data-color="sky" onclick="selectWalletColor('sky')" class="w-8 h-8 rounded-full bg-sky-400"></button>
+                    </div>
+                    <input type="hidden" id="wallet-color" value="cocoa">
+                </div>
+
+                <div class="pt-3 flex gap-3">
+                    <button type="button" onclick="closeModal('wallet-modal')" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-cocoa-600 bg-cocoa-50 hover:bg-cocoa-100 border border-cocoa-200 transition">Hủy</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-cocoa-600 hover:bg-cocoa-700 transition">Lưu ví</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: ADD / EDIT BUDGET ==================== -->
+    <div id="budget-modal" class="fixed inset-0 z-50 hidden bg-cocoa-800/40 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-[26px] max-w-md w-full shadow-2xl border-2 border-cocoa-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-cocoa-100 flex items-center justify-between">
+                <h3 id="budget-modal-title" class="text-lg font-extrabold font-display text-cocoa-700">Thiết lập ngân sách</h3>
+                <button onclick="closeModal('budget-modal')" class="w-8 h-8 rounded-full bg-cocoa-50 hover:bg-peach-100 text-cocoa-600 flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+            <form id="budget-form" onsubmit="saveBudget(event)" class="p-6 space-y-4">
+                <input type="hidden" id="budget-id">
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Phạm vi danh mục</label>
+                    <select id="budget-category" required class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                        <option value="all_expenses">🐾 Tổng tất cả chi tiêu trong tháng</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Áp dụng cho ví</label>
+                    <select id="budget-wallet" required class="w-full bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 text-sm font-bold text-cocoa-700 focus:outline-none focus:border-peach-300">
+                        <option value="all">🌐 Tất cả ví</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold uppercase text-cocoa-500 mb-1.5">Hạn mức ngân sách tháng (VNĐ)</label>
+                    <div class="relative">
+                        <input type="text" id="budget-amount" inputmode="numeric" required placeholder="0" oninput="formatAmountInput(this)" class="w-full text-xl font-extrabold font-display text-cocoa-700 bg-cocoa-50/70 border-2 border-cocoa-200 rounded-2xl px-3.5 py-2.5 pr-10 focus:outline-none focus:border-peach-300">
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 font-extrabold text-cocoa-400">₫</span>
+                    </div>
+                    <div class="flex gap-1.5 mt-2">
+                        <button type="button" onclick="setBudgetPreset(2000000)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl">2 triệu</button>
+                        <button type="button" onclick="setBudgetPreset(5000000)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl">5 triệu</button>
+                        <button type="button" onclick="setBudgetPreset(10000000)" class="px-3 py-1 text-xs font-extrabold bg-cocoa-50 hover:bg-peach-100 text-cocoa-700 border border-cocoa-200/70 rounded-xl">10 triệu</button>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex gap-3">
+                    <button type="button" onclick="closeModal('budget-modal')" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-cocoa-600 bg-cocoa-50 hover:bg-cocoa-100 border border-cocoa-200 transition">Hủy</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-2xl text-sm font-extrabold text-white bg-cocoa-600 hover:bg-cocoa-700 transition">Lưu ngân sách</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. CONSTANTS & KAWAII SVG ICONS ====================
+        const STORAGE_KEY = 'moneyflow_kawaii_vn_v1';
+
+        // Bộ 12 danh mục Thu/Chi với icon SVG nét vẽ tay đáng yêu & màu pastel
+        const CATEGORIES = [
+            // 8 Danh mục Chi tiêu
+            {
+                id: 'food', name: 'Ăn uống', type: 'expense', color: '#F29E99', bg: 'bg-[#FFF0EE]', text: 'text-[#8D5B56]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 01-16 0z" fill="#FADAD8"/><path d="M9 19h6M8 6c0-1.5 1-2 1-3M12 6c0-1.5 1-2 1-3M16 6c0-1.5 1-2 1-3"/></svg>`
+            },
+            {
+                id: 'transport', name: 'Di chuyển', type: 'expense', color: '#93C5FD', bg: 'bg-[#EFF6FF]', text: 'text-[#4B6B88]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l2-5h10l2 5v4a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H8v1a1 1 0 01-1 1H6a1 1 0 01-1-1v-4z" fill="#DBEAFE"/><circle cx="7.5" cy="13.5" r="1" fill="#7A5C4D"/><circle cx="16.5" cy="13.5" r="1" fill="#7A5C4D"/></svg>`
+            },
+            {
+                id: 'shopping', name: 'Mua sắm', type: 'expense', color: '#F9A8D4', bg: 'bg-[#FDF2F8]', text: 'text-[#884B6E]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z" fill="#FCE7F3"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M12 12.5c-.6-.8-1.8-.6-1.8.3 0 .8 1.8 1.8 1.8 1.8s1.8-1 1.8-1.8c0-.9-1.2-1.1-1.8-.3z" fill="#F29E99" stroke="none"/></svg>`
+            },
+            {
+                id: 'bills', name: 'Hóa đơn', type: 'expense', color: '#E9B85B', bg: 'bg-[#FEF9EC]', text: 'text-[#85672B]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z" fill="#FEF3C7"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>`
+            },
+            {
+                id: 'entertainment', name: 'Giải trí', type: 'expense', color: '#C4B5FD', bg: 'bg-[#F5F3FF]', text: 'text-[#65548C]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="4" fill="#EDE9FE"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r="1" fill="#F29E99" stroke="none"/><circle cx="17.5" cy="13" r="1" fill="#F29E99" stroke="none"/></svg>`
+            },
+            {
+                id: 'health', name: 'Sức khỏe', type: 'expense', color: '#FCA5A5', bg: 'bg-[#FEF2F2]', text: 'text-[#8C4A4A]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z" fill="#FADAD8"/><path d="M12 9v4M10 11h4"/></svg>`
+            },
+            {
+                id: 'education', name: 'Giáo dục', type: 'expense', color: '#99F6E4', bg: 'bg-[#F0FDFA]', text: 'text-[#3F7870]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 014 16.5v-11z" fill="#CCFBF1"/><path d="M4 16.5A2.5 2.5 0 016.5 14H20"/></svg>`
+            },
+            {
+                id: 'gift', name: 'Quà tặng', type: 'expense', color: '#FDBA74', bg: 'bg-[#FFF7ED]', text: 'text-[#8A5A32]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" fill="#FFEDD5"/><path d="M3 7h18v3H3z" fill="#FADAD8"/><path d="M12 7v13M12 7c-1.5-2.5-4.5-2-4.5 0h9c0-2-3-2.5-4.5 0z"/></svg>`
+            },
+
+            // 4 Danh mục Thu nhập
+            {
+                id: 'salary', name: 'Lương', type: 'income', color: '#6BB384', bg: 'bg-[#F2F9F4]', text: 'text-[#487E5B]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="3" fill="#DCF0E3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/><circle cx="12" cy="13" r="2" fill="#E9B85B"/></svg>`
+            },
+            {
+                id: 'bonus', name: 'Thưởng', type: 'income', color: '#E9B85B', bg: 'bg-[#FEF9EC]', text: 'text-[#85672B]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.2-4.1 5.8-.8L12 3z" fill="#FCEECC"/></svg>`
+            },
+            {
+                id: 'business', name: 'Kinh doanh', type: 'income', color: '#7DD3FC', bg: 'bg-[#F0F9FF]', text: 'text-[#3F6E8A]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l2-5h12l2 5v9H4v-9z" fill="#E0F2FE"/><path d="M3 10h18"/><path d="M9 19v-5h6v5"/></svg>`
+            },
+            {
+                id: 'other_income', name: 'Thu nhập khác', type: 'income', color: '#A3E635', bg: 'bg-[#F7FEE7]', text: 'text-[#58752A]',
+                svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" fill="#ECFCCB"/><path d="M12 8.5v7M8.5 12h7"/></svg>`
+            }
+        ];
+
+        const WALLET_STYLES = {
+            cocoa: { gradient: 'from-cocoa-600 to-cocoa-700', text: 'text-white', sub: 'text-peach-100' },
+            peach: { gradient: 'from-[#F29E99] to-[#E87A75]', text: 'text-white', sub: 'text-white/90' },
+            matcha: { gradient: 'from-[#6BB384] to-[#52996B]', text: 'text-white', sub: 'text-white/90' },
+            honey: { gradient: 'from-[#E9B85B] to-[#D9A23B]', text: 'text-white', sub: 'text-white/90' },
+            lavender: { gradient: 'from-[#B39CD0] to-[#957DAD]', text: 'text-white', sub: 'text-white/90' },
+            sky: { gradient: 'from-[#7EB6D9] to-[#5C9BC4]', text: 'text-white', sub: 'text-white/90' }
+        };
+
+        const WALLET_TYPE_ICONS = {
+            cash: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+            bank: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10l9-6 9 6H3z"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 18h18"/></svg>`,
+            ewallet: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>`,
+            saving: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 14c0-4 3.5-7 8-7 3.5 0 6 2 6 5.5 0 2.5-1.5 4.5-4 5.5v2h-2v-1.5H10V20H8v-2.2C6.2 17 5 15.6 5 14z"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>`
+        };
+
+        const WALLET_TYPE_LABELS = {
+            cash: 'Tiền mặt',
+            bank: 'Tài khoản Ngân hàng',
+            ewallet: 'Ví điện tử',
+            saving: 'Heo đất tiết kiệm'
+        };
+
+        // ==================== 2. APP STATE ====================
+        let appState = {
+            wallets: [],
+            transactions: [],
+            budgets: [],
+            selectedWalletId: 'all',
+            selectedMonth: getCurrentMonthStr(),
+            currentTab: 'dashboard'
+        };
+
+        let donutChartInstance = null;
+        let barChartInstance = null;
+
+        // ==================== 3. SAMPLE DATA GENERATOR ====================
+        function generateSampleData() {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const currentMonth = `${yyyy}-${mm}`;
+
+            const prevDate = new Date(yyyy, now.getMonth() - 1, 15);
+            const prevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+
+            const twoMonthsAgoDate = new Date(yyyy, now.getMonth() - 2, 15);
+            const twoMonthsAgo = `${twoMonthsAgoDate.getFullYear()}-${String(twoMonthsAgoDate.getMonth() + 1).padStart(2, '0')}`;
+
+            const dayClamp = (d) => String(Math.min(d, now.getDate())).padStart(2, '0');
+
+            const wallets = [
+                { id: 'w_cash', name: 'Ví Mèo Tiền Mặt', type: 'cash', balance: 2450000, color: 'cocoa' },
+                { id: 'w_bank', name: 'Techcombank Chính', type: 'bank', balance: 24850000, color: 'matcha' },
+                { id: 'w_momo', name: 'Ví MoMo Xinh', type: 'ewallet', balance: 1320000, color: 'peach' },
+                { id: 'w_saving', name: 'Heo Đất Tiết Kiệm', type: 'saving', balance: 45000000, color: 'honey' }
+            ];
+
+            const transactions = [
+                { id: 'tx_1', type: 'income', amount: 22000000, walletId: 'w_bank', categoryId: 'salary', date: `${currentMonth}-01`, note: 'Nhận lương tháng này' },
+                { id: 'tx_2', type: 'transfer', amount: 5000000, fromWalletId: 'w_bank', toWalletId: 'w_saving', date: `${currentMonth}-02`, note: 'Bỏ heo đất tiết kiệm đầu tháng' },
+                { id: 'tx_3', type: 'expense', amount: 1850000, walletId: 'w_bank', categoryId: 'bills', date: `${currentMonth}-03`, note: 'Tiền điện, nước & Internet căn hộ' },
+                { id: 'tx_4', type: 'transfer', amount: 1500000, fromWalletId: 'w_bank', toWalletId: 'w_momo', date: `${currentMonth}-${dayClamp(4)}`, note: 'Nạp tiền vào MoMo chi tiêu lẻ' },
+                { id: 'tx_5', type: 'expense', amount: 120000, walletId: 'w_momo', categoryId: 'food', date: `${currentMonth}-${dayClamp(5)}`, note: 'Trà sữa trân châu & bánh ngọt' },
+                { id: 'tx_6', type: 'expense', amount: 450000, walletId: 'w_cash', categoryId: 'transport', date: `${currentMonth}-${dayClamp(6)}`, note: 'Đổ đầy bình xăng xe' },
+                { id: 'tx_7', type: 'expense', amount: 980000, walletId: 'w_bank', categoryId: 'shopping', date: `${currentMonth}-${dayClamp(8)}`, note: 'Mua đồ dùng xinh xắn cho phòng' },
+                { id: 'tx_8', type: 'expense', amount: 340000, walletId: 'w_momo', categoryId: 'entertainment', date: `${currentMonth}-${dayClamp(10)}`, note: 'Xem phim CGV cuối tuần' },
+                { id: 'tx_9', type: 'income', amount: 3500000, walletId: 'w_bank', categoryId: 'business', date: `${currentMonth}-${dayClamp(12)}`, note: 'Thu nhập dự án thiết kế tự do' },
+                { id: 'tx_10', type: 'expense', amount: 620000, walletId: 'w_cash', categoryId: 'food', date: `${currentMonth}-${dayClamp(14)}`, note: 'Ăn tối lẩu cùng hội bạn thân' },
+                { id: 'tx_11', type: 'expense', amount: 280000, walletId: 'w_momo', categoryId: 'health', date: `${currentMonth}-${dayClamp(15)}`, note: 'Mua vitamin & chăm sóc sức khỏe' },
+
+                { id: 'tx_p1', type: 'income', amount: 22000000, walletId: 'w_bank', categoryId: 'salary', date: `${prevMonth}-01`, note: 'Lương tháng trước' },
+                { id: 'tx_p2', type: 'expense', amount: 4200000, walletId: 'w_bank', categoryId: 'food', date: `${prevMonth}-12`, note: 'Tổng hợp ăn uống tháng trước' },
+                { id: 'tx_p3', type: 'expense', amount: 2100000, walletId: 'w_bank', categoryId: 'bills', date: `${prevMonth}-15`, note: 'Hóa đơn sinh hoạt' },
+                { id: 'tx_p4', type: 'expense', amount: 3100000, walletId: 'w_bank', categoryId: 'shopping', date: `${prevMonth}-20`, note: 'Mua quần áo & phụ kiện' },
+
+                { id: 'tx_p5', type: 'income', amount: 20500000, walletId: 'w_bank', categoryId: 'salary', date: `${twoMonthsAgo}-01`, note: 'Lương cố định' },
+                { id: 'tx_p6', type: 'expense', amount: 3800000, walletId: 'w_cash', categoryId: 'food', date: `${twoMonthsAgo}-14`, note: 'Ăn uống & đi chợ' },
+                { id: 'tx_p7', type: 'expense', amount: 4500000, walletId: 'w_bank', categoryId: 'gift', date: `${twoMonthsAgo}-22`, note: 'Quà biếu bố mẹ' }
+            ];
+
+            const budgets = [
+                { id: 'b_total', categoryId: 'all_expenses', walletId: 'all', amount: 12000000 },
+                { id: 'b_food', categoryId: 'food', walletId: 'all', amount: 3500000 },
+                { id: 'b_shopping', categoryId: 'shopping', walletId: 'all', amount: 2000000 },
+                { id: 'b_entertainment', categoryId: 'entertainment', walletId: 'all', amount: 1000000 }
+            ];
+
+            return { wallets, transactions, budgets };
+        }
+
+        // ==================== 4. INITIALIZATION & STORAGE ====================
+        function initApp() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    appState.wallets = parsed.wallets || [];
+                    appState.transactions = parsed.transactions || [];
+                    appState.budgets = parsed.budgets || [];
+                } catch (e) {
+                    const sample = generateSampleData();
+                    appState.wallets = sample.wallets;
+                    appState.transactions = sample.transactions;
+                    appState.budgets = sample.budgets;
+                    saveToStorage();
+                }
+            } else {
+                const sample = generateSampleData();
+                appState.wallets = sample.wallets;
+                appState.transactions = sample.transactions;
+                appState.budgets = sample.budgets;
+                saveToStorage();
+            }
+
+            document.getElementById('global-month-filter').value = appState.selectedMonth;
+            populateFilterDropdowns();
+            renderAll();
+        }
+
+        function saveToStorage() {
+            const payload = {
+                wallets: appState.wallets,
+                transactions: appState.transactions,
+                budgets: appState.budgets,
+                updatedAt: new Date().toISOString()
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        }
+
+        // ==================== 5. FORMATTING & HELPERS ====================
+        function getCurrentMonthStr() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function getTodayStr() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatVND(amount, showSign = false) {
+            const num = Number(amount) || 0;
+            const absFormatted = Math.abs(num).toLocaleString('vi-VN') + ' ₫';
+            if (!showSign) return (num < 0 ? '-' : '') + absFormatted;
+            if (num > 0) return '+' + absFormatted;
+            if (num < 0) return '-' + absFormatted;
+            return absFormatted;
+        }
+
+        function parseFormattedNumber(str) {
+            if (!str) return 0;
+            const isNegative = String(str).trim().startsWith('-');
+            const digits = String(str).replace(/[^\d]/g, '');
+            const val = parseInt(digits, 10) || 0;
+            return isNegative ? -val : val;
+        }
+
+        function formatAmountInput(inputEl, allowNegative = false) {
+            let val = inputEl.value;
+            const isNeg = allowNegative && val.trim().startsWith('-');
+            const digits = val.replace(/[^\d]/g, '');
+            if (!digits) {
+                inputEl.value = isNeg ? '-' : '';
+                return;
+            }
+            const formatted = parseInt(digits, 10).toLocaleString('vi-VN');
+            inputEl.value = (isNeg ? '-' : '') + formatted;
+        }
+
+        function getCategoryById(id) {
+            return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+        }
+
+        function getWalletById(id) {
+            return appState.wallets.find(w => w.id === id) || { id: 'unknown', name: 'Ví đã xóa', color: 'cocoa', balance: 0 };
+        }
+
+        function formatDateVietnamese(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const todayStr = getTodayStr();
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+
+            const days = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+            const dayName = days[dateObj.getDay()];
+
+            if (dateStr === todayStr) return `Hôm nay, ${d}/${m}/${y}`;
+            if (dateStr === yesterdayStr) return `Hôm qua, ${d}/${m}/${y}`;
+            return `${dayName}, ${d}/${m}/${y}`;
+        }
+
+        // ==================== 6. NAVIGATION & FILTERS ====================
+        function switchTab(tabId) {
+            appState.currentTab = tabId;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === tabId) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-cocoa-600', 'text-cocoa-500');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-cocoa-600');
+                }
+            });
+
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'Tổng quan tài chính',
+                transactions: 'Sổ giao dịch chi tiết',
+                budgets: 'Ngân sách tiêu dùng',
+                wallets: 'Ví của tôi & Tài khoản',
+                settings: 'Sao lưu & Quản lý dữ liệu'
+            };
+            document.getElementById('page-title').textContent = titles[tabId] || 'MoneyFlow VN';
+
+            const mobileSettingsBar = document.getElementById('mobile-settings-bar');
+            if (tabId === 'wallets') {
+                mobileSettingsBar.classList.remove('hidden');
+            } else {
+                mobileSettingsBar.classList.add('hidden');
+            }
+
+            renderAll();
+        }
+
+        function handleGlobalFilterChange() {
+            appState.selectedWalletId = document.getElementById('global-wallet-filter').value;
+            appState.selectedMonth = document.getElementById('global-month-filter').value || getCurrentMonthStr();
+            renderAll();
+        }
+
+        function populateFilterDropdowns() {
+            const globalWalletSelect = document.getElementById('global-wallet-filter');
+            const currentVal = appState.selectedWalletId;
+            globalWalletSelect.innerHTML = `<option value="all">🐾 Tất cả ví (${appState.wallets.length})</option>`;
+            appState.wallets.forEach(w => {
+                const opt = document.createElement('option');
+                opt.value = w.id;
+                opt.textContent = `${w.name}`;
+                globalWalletSelect.appendChild(opt);
+            });
+            if (appState.wallets.some(w => w.id === currentVal) || currentVal === 'all') {
+                globalWalletSelect.value = currentVal;
+            } else {
+                appState.selectedWalletId = 'all';
+                globalWalletSelect.value = 'all';
+            }
+
+            const txCatFilter = document.getElementById('tx-category-filter');
+            const prevCat = txCatFilter.value;
+            txCatFilter.innerHTML = `<option value="all">Tất cả danh mục</option>`;
+            CATEGORIES.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `${c.name} (${c.type === 'income' ? 'Thu' : 'Chi'})`;
+                txCatFilter.appendChild(opt);
+            });
+            txCatFilter.value = prevCat || 'all';
+        }
+
+        // ==================== 7. RENDERING ENGINE ====================
+        function renderAll() {
+            populateFilterDropdowns();
+            if (appState.currentTab === 'dashboard') renderDashboard();
+            if (appState.currentTab === 'transactions') renderTransactionsView();
+            if (appState.currentTab === 'budgets') renderBudgetsView();
+            if (appState.currentTab === 'wallets') renderWalletsView();
+        }
+
+        // --- 7A. DASHBOARD ---
+        function renderDashboard() {
+            const wId = appState.selectedWalletId;
+            const month = appState.selectedMonth;
+
+            let totalBalance = 0;
+            if (wId === 'all') {
+                totalBalance = appState.wallets.reduce((sum, w) => sum + Number(w.balance), 0);
+                document.getElementById('stat-balance-label').textContent = 'Tổng tài sản (Tất cả ví)';
+                document.getElementById('stat-wallet-count').textContent = `🐾 Đang tổng hợp từ ${appState.wallets.length} ví`;
+            } else {
+                const w = getWalletById(wId);
+                totalBalance = Number(w.balance);
+                document.getElementById('stat-balance-label').textContent = `Số dư: ${w.name}`;
+                document.getElementById('stat-wallet-count').textContent = WALLET_TYPE_LABELS[w.type] || 'Ví cá nhân';
+            }
+            document.getElementById('stat-total-balance').textContent = formatVND(totalBalance);
+
+            const monthTxs = appState.transactions.filter(tx => {
+                if (!tx.date.startsWith(month)) return false;
+                if (tx.type === 'transfer') return false;
+                if (wId !== 'all' && tx.walletId !== wId) return false;
+                return true;
+            });
+
+            const monthIncome = monthTxs.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+            const monthExpense = monthTxs.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+            const netFlow = monthIncome - monthExpense;
+
+            document.getElementById('stat-month-income').textContent = formatVND(monthIncome, true);
+            document.getElementById('stat-month-expense').textContent = monthExpense > 0 ? `-${formatVND(monthExpense)}` : '0 ₫';
+
+            const netEl = document.getElementById('stat-month-net');
+            netEl.textContent = formatVND(netFlow, true);
+            netEl.className = `text-2xl font-extrabold font-display truncate ${netFlow >= 0 ? 'text-matcha-600' : 'text-peach-500'}`;
+
+            const savingRate = monthIncome > 0 ? Math.round((netFlow / monthIncome) * 100) : 0;
+            document.getElementById('stat-saving-rate').textContent = `Tỷ lệ tích lũy tháng: ${savingRate}%`;
+
+            renderDonutChart(monthTxs.filter(t => t.type === 'expense'));
+            renderBarChart(wId);
+
+            // Top Budgets Preview
+            const budgetContainer = document.getElementById('dashboard-budgets-list');
+            const computedBudgets = computeBudgetsStatus();
+            if (computedBudgets.length === 0) {
+                budgetContainer.innerHTML = `
+                    <div class="text-center py-8 text-cocoa-400">
+                        <p class="text-sm font-bold mb-2">Chưa có ngân sách nào được thiết lập</p>
+                        <button onclick="openBudgetModal()" class="text-xs font-extrabold text-peach-500 hover:underline">+ Tạo ngân sách ngay</button>
+                    </div>
+                `;
+            } else {
+                budgetContainer.innerHTML = computedBudgets.slice(0, 3).map(b => `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="font-bold text-cocoa-700 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background:${b.color}"></span>
+                                ${b.label}
+                            </span>
+                            <span class="text-xs font-extrabold ${b.percent > 100 ? 'text-peach-500' : 'text-cocoa-600'}">
+                                ${formatVND(b.spent)} / ${formatVND(b.limit)}
+                            </span>
+                        </div>
+                        <div class="w-full h-3 bg-cocoa-100 rounded-full overflow-hidden p-0.5">
+                            <div class="h-full rounded-full transition-all duration-500 ${b.barColorClass}" style="width: ${Math.min(b.percent, 100)}%"></div>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-semibold text-cocoa-400">
+                            <span>Đã dùng ${b.percent.toFixed(0)}%</span>
+                            <span>${b.remaining >= 0 ? `Còn lại ${formatVND(b.remaining)}` : `Vượt ${formatVND(Math.abs(b.remaining))}`}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Recent Transactions Preview
+            const recentContainer = document.getElementById('dashboard-recent-tx');
+            const recentTxs = [...appState.transactions]
+                .filter(tx => {
+                    if (wId === 'all') return true;
+                    return tx.walletId === wId || tx.fromWalletId === wId || tx.toWalletId === wId;
+                })
+                .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id))
+                .slice(0, 5);
+
+            if (recentTxs.length === 0) {
+                recentContainer.innerHTML = `<div class="text-center py-8 text-cocoa-400 text-sm font-bold">Chưa có giao dịch nào</div>`;
+            } else {
+                recentContainer.innerHTML = recentTxs.map(tx => renderTransactionRowHTML(tx, true)).join('');
+            }
+        }
+
+        function renderDonutChart(expenseTxs) {
+            const ctx = document.getElementById('expenseDonutChart').getContext('2d');
+            const emptyState = document.getElementById('donut-empty-state');
+            const canvas = document.getElementById('expenseDonutChart');
+
+            if (donutChartInstance) {
+                donutChartInstance.destroy();
+            }
+
+            if (expenseTxs.length === 0) {
+                canvas.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            canvas.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            const grouped = {};
+            expenseTxs.forEach(tx => {
+                grouped[tx.categoryId] = (grouped[tx.categoryId] || 0) + Number(tx.amount);
+            });
+
+            const sortedEntries = Object.entries(grouped).sort((a, b) => b[1] - a[1]);
+            const labels = sortedEntries.map(([catId]) => getCategoryById(catId).name);
+            const data = sortedEntries.map(([, val]) => val);
+            const colors = sortedEntries.map(([catId]) => getCategoryById(catId).color);
+
+            donutChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels,
+                    datasets: [{
+                        data,
+                        backgroundColor: colors,
+                        borderWidth: 3,
+                        borderColor: '#FFFFFF',
+                        hoverOffset: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '66%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 14,
+                                color: '#5E4539',
+                                font: { family: 'Nunito', size: 12, weight: '700' }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#5E4539',
+                            titleFont: { family: 'Nunito', weight: '700' },
+                            bodyFont: { family: 'Nunito', weight: '600' },
+                            padding: 10,
+                            cornerRadius: 12,
+                            callbacks: {
+                                label: (context) => {
+                                    const val = context.raw;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const pct = Math.round((val / total) * 100);
+                                    return ` ${context.label}: ${formatVND(val)} (${pct}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderBarChart(walletFilterId) {
+            const ctx = document.getElementById('cashflowBarChart').getContext('2d');
+            if (barChartInstance) {
+                barChartInstance.destroy();
+            }
+
+            const [selY, selM] = appState.selectedMonth.split('-').map(Number);
+            const months = [];
+            for (let i = 5; i >= 0; i--) {
+                const d = new Date(selY, selM - 1 - i, 1);
+                const mStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                months.push({
+                    key: mStr,
+                    label: `T${d.getMonth() + 1}/${String(d.getFullYear()).slice(-2)}`
+                });
+            }
+
+            const incomeData = months.map(m => {
+                return appState.transactions
+                    .filter(tx => tx.type === 'income' && tx.date.startsWith(m.key) && (walletFilterId === 'all' || tx.walletId === walletFilterId))
+                    .reduce((sum, tx) => sum + Number(tx.amount), 0);
+            });
+
+            const expenseData = months.map(m => {
+                return appState.transactions
+                    .filter(tx => tx.type === 'expense' && tx.date.startsWith(m.key) && (walletFilterId === 'all' || tx.walletId === walletFilterId))
+                    .reduce((sum, tx) => sum + Number(tx.amount), 0);
+            });
+
+            barChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: months.map(m => m.label),
+                    datasets: [
+                        {
+                            label: 'Thu nhập',
+                            data: incomeData,
+                            backgroundColor: '#6BB384',
+                            borderRadius: 10,
+                            maxBarThickness: 26
+                        },
+                        {
+                            label: 'Chi tiêu',
+                            data: expenseData,
+                            backgroundColor: '#F29E99',
+                            borderRadius: 10,
+                            maxBarThickness: 26
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: {
+                                usePointStyle: true,
+                                color: '#5E4539',
+                                font: { family: 'Nunito', size: 12, weight: '700' }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#5E4539',
+                            padding: 10,
+                            cornerRadius: 12,
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.dataset.label}: ${formatVND(ctx.raw)}`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#F7EFEA' },
+                            ticks: {
+                                color: '#8D7466',
+                                font: { family: 'Nunito', size: 11, weight: '700' },
+                                callback: (val) => {
+                                    if (val >= 1000000) return (val / 1000000) + 'tr';
+                                    if (val >= 1000) return (val / 1000) + 'k';
+                                    return val;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#5E4539', font: { family: 'Nunito', size: 12, weight: '700' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- 7B. TRANSACTIONS VIEW ---
+        function renderTransactionsView() {
+            const wId = appState.selectedWalletId;
+            const month = appState.selectedMonth;
+            const searchQuery = document.getElementById('tx-search-input').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('tx-type-filter').value;
+            const catFilter = document.getElementById('tx-category-filter').value;
+
+            const filtered = appState.transactions.filter(tx => {
+                if (month && !tx.date.startsWith(month)) return false;
+
+                if (wId !== 'all') {
+                    if (tx.type === 'transfer') {
+                        if (tx.fromWalletId !== wId && tx.toWalletId !== wId) return false;
+                    } else if (tx.walletId !== wId) {
+                        return false;
+                    }
+                }
+
+                if (typeFilter !== 'all' && tx.type !== typeFilter) return false;
+
+                if (catFilter !== 'all') {
+                    if (tx.type === 'transfer' || tx.categoryId !== catFilter) return false;
+                }
+
+                if (searchQuery) {
+                    const noteMatch = (tx.note || '').toLowerCase().includes(searchQuery);
+                    const amountMatch = String(tx.amount).includes(searchQuery);
+                    const catName = tx.type === 'transfer' ? 'chuyển ví' : getCategoryById(tx.categoryId).name.toLowerCase();
+                    const catMatch = catName.includes(searchQuery);
+                    if (!noteMatch && !amountMatch && !catMatch) return false;
+                }
+
+                return true;
+            });
+
+            const totalIn = filtered.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+            const totalOut = filtered.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+            document.getElementById('tx-sum-in').textContent = formatVND(totalIn, true);
+            document.getElementById('tx-sum-out').textContent = totalOut > 0 ? `-${formatVND(totalOut)}` : '0 ₫';
+            document.getElementById('tx-sum-count').textContent = `${filtered.length} giao dịch`;
+
+            const container = document.getElementById('transactions-grouped-container');
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="kawaii-card p-12 text-center">
+                        <div class="mx-auto mb-3 flex justify-center">
+                            <svg class="w-16 h-16" viewBox="0 0 48 48" fill="none">
+                                <path d="M9 28L13 11L21 17C23 16.4 25 16.4 27 17L35 11L39 28C39 36 32.5 39 24 39C15.5 39 9 36 9 28Z" fill="#FFFDFB" stroke="#8D7466" stroke-width="2.2" stroke-linejoin="round"/>
+                                <ellipse cx="18" cy="24" rx="2.2" ry="2.8" fill="#8D7466"/>
+                                <ellipse cx="30" cy="24" rx="2.2" ry="2.8" fill="#8D7466"/>
+                                <path d="M21 29Q22.5 31 24 29Q25.5 31 27 29" stroke="#8D7466" stroke-width="1.8" stroke-linecap="round"/>
+                                <ellipse cx="14" cy="28" rx="3" ry="1.8" fill="#FADAD8"/>
+                                <ellipse cx="34" cy="28" rx="3" ry="1.8" fill="#FADAD8"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-extrabold font-display text-cocoa-700 text-base">Meow~ Chưa tìm thấy giao dịch nào</h4>
+                        <p class="text-sm text-cocoa-400 mt-1 mb-4 font-medium">Thử thay đổi bộ lọc tháng, ví hoặc ghi chép giao dịch mới nhé!</p>
+                        <button onclick="openTransactionModal()" class="px-5 py-2.5 bg-cocoa-600 text-white text-sm font-extrabold rounded-2xl hover:bg-cocoa-700 transition">+ Thêm giao dịch</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const groups = {};
+            filtered.sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id)).forEach(tx => {
+                if (!groups[tx.date]) groups[tx.date] = [];
+                groups[tx.date].push(tx);
+            });
+
+            container.innerHTML = Object.entries(groups).map(([date, items]) => {
+                const dayNet = items.reduce((acc, t) => {
+                    if (t.type === 'income') return acc + Number(t.amount);
+                    if (t.type === 'expense') return acc - Number(t.amount);
+                    return acc;
+                }, 0);
+
+                return `
+                    <div class="kawaii-card overflow-hidden">
+                        <div class="px-4 sm:px-5 py-3 bg-cocoa-50/90 border-b border-cocoa-100 flex items-center justify-between">
+                            <span class="text-xs sm:text-sm font-extrabold text-cocoa-700 flex items-center gap-1.5">
+                                <span class="text-peach-400">🐾</span>
+                                ${formatDateVietnamese(date)}
+                            </span>
+                            <span class="text-xs font-extrabold ${dayNet >= 0 ? 'text-matcha-600' : 'text-cocoa-500'}">
+                                ${dayNet !== 0 ? formatVND(dayNet, true) : 'Chuyển nội bộ'}
+                            </span>
+                        </div>
+                        <div class="divide-y divide-cocoa-100">
+                            ${items.map(tx => renderTransactionRowHTML(tx, false)).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTransactionRowHTML(tx, compact = false) {
+            let iconHtml = '';
+            let title = '';
+            let subtitle = '';
+            let amountHtml = '';
+
+            if (tx.type === 'transfer') {
+                const fromW = getWalletById(tx.fromWalletId);
+                const toW = getWalletById(tx.toWalletId);
+                iconHtml = `
+                    <div class="w-11 h-11 rounded-2xl bg-peach-50 border border-peach-200 text-cocoa-600 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#7A5C4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 10l-4 4 4 4M3 14h14M17 6l4 4-4 4M21 10H7"/>
+                        </svg>
+                    </div>
+                `;
+                title = `Chuyển ví: ${fromW.name} → ${toW.name}`;
+                subtitle = tx.note || 'Chuyển tiền nội bộ';
+                amountHtml = `<span class="font-extrabold font-display text-cocoa-600 text-sm sm:text-base whitespace-nowrap">${formatVND(tx.amount)}</span>`;
+            } else {
+                const cat = getCategoryById(tx.categoryId);
+                const wallet = getWalletById(tx.walletId);
+                iconHtml = `
+                    <div class="w-11 h-11 rounded-2xl ${cat.bg} border border-cocoa-200/70 flex items-center justify-center shrink-0">
+                        ${cat.svg}
+                    </div>
+                `;
+                title = tx.note ? tx.note : cat.name;
+                subtitle = `${cat.name} • ${wallet.name}`;
+                if (compact) subtitle += ` • ${tx.date.split('-').reverse().slice(0, 2).join('/')}`;
+
+                if (tx.type === 'income') {
+                    amountHtml = `<span class="font-extrabold font-display text-matcha-600 text-sm sm:text-base whitespace-nowrap">+${formatVND(tx.amount)}</span>`;
+                } else {
+                    amountHtml = `<span class="font-extrabold font-display text-peach-500 text-sm sm:text-base whitespace-nowrap">-${formatVND(tx.amount)}</span>`;
+                }
+            }
+
+            const actionsHtml = compact ? '' : `
+                <div class="flex items-center gap-1 ml-2 shrink-0">
+                    <button onclick="openTransactionModal(null, '${tx.id}')" title="Sửa" class="p-2 text-cocoa-400 hover:text-cocoa-700 hover:bg-cocoa-50 rounded-xl transition">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </button>
+                    <button onclick="confirmDeleteTransaction('${tx.id}')" title="Xóa" class="p-2 text-cocoa-400 hover:text-peach-500 hover:bg-peach-50 rounded-xl transition">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+                    </button>
+                </div>
+            `;
+
+            return `
+                <div class="px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-cocoa-50/40 transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                        ${iconHtml}
+                        <div class="min-w-0">
+                            <div class="font-bold text-cocoa-700 text-sm truncate">${title}</div>
+                            <div class="text-xs text-cocoa-400 font-semibold truncate mt-0.5">${subtitle}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        ${amountHtml}
+                        ${actionsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- 7C. BUDGETS VIEW ---
+        function computeBudgetsStatus() {
+            const month = appState.selectedMonth;
+            const [y, m] = month.split('-').map(Number);
+            const totalDaysInMonth = new Date(y, m, 0).getDate();
+            const now = new Date();
+            const currentMonthStr = getCurrentMonthStr();
+
+            let daysRemaining = totalDaysInMonth;
+            if (month === currentMonthStr) {
+                daysRemaining = Math.max(1, totalDaysInMonth - now.getDate() + 1);
+            } else if (month < currentMonthStr) {
+                daysRemaining = 0;
+            }
+
+            return appState.budgets.map(b => {
+                const isAllCat = b.categoryId === 'all_expenses';
+                const cat = isAllCat
+                    ? {
+                        name: 'Tổng chi tiêu tháng',
+                        color: '#7A5C4D',
+                        bg: 'bg-peach-50',
+                        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#F29E99" stroke="#7A5C4D" stroke-width="1.8"/></svg>`
+                    }
+                    : getCategoryById(b.categoryId);
+
+                const walletLabel = b.walletId === 'all' ? 'Tất cả ví' : getWalletById(b.walletId).name;
+
+                const spent = appState.transactions
+                    .filter(tx => {
+                        if (tx.type !== 'expense') return false;
+                        if (!tx.date.startsWith(month)) return false;
+                        if (!isAllCat && tx.categoryId !== b.categoryId) return false;
+                        if (b.walletId !== 'all' && tx.walletId !== b.walletId) return false;
+                        return true;
+                    })
+                    .reduce((sum, tx) => sum + Number(tx.amount), 0);
+
+                const limit = Number(b.amount);
+                const remaining = limit - spent;
+                const percent = limit > 0 ? (spent / limit) * 100 : 0;
+
+                // Green (<80%), Honey Amber (80-100%), Coral Red (>100%)
+                let barColorClass = 'bg-matcha-500';
+                let statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-matcha-50 text-matcha-600 border border-matcha-100">An toàn</span>`;
+                if (percent > 100) {
+                    barColorClass = 'bg-peach-500';
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-peach-100 text-peach-500 border border-peach-200">Vượt hạn mức!</span>`;
+                } else if (percent >= 80) {
+                    barColorClass = 'bg-honey-400';
+                    statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-honey-50 text-honey-500 border border-honey-100">Sắp chạm mức</span>`;
+                }
+
+                const dailyAllowance = (remaining > 0 && daysRemaining > 0) ? Math.floor(remaining / daysRemaining) : 0;
+
+                return {
+                    ...b,
+                    label: cat.name,
+                    svg: cat.svg,
+                    color: cat.color,
+                    bg: cat.bg,
+                    walletLabel,
+                    spent,
+                    limit,
+                    remaining,
+                    percent,
+                    barColorClass,
+                    statusBadge,
+                    daysRemaining,
+                    dailyAllowance
+                };
+            });
+        }
+
+        function renderBudgetsView() {
+            const [y, m] = appState.selectedMonth.split('-');
+            document.getElementById('budget-month-label').textContent = `${m}/${y}`;
+
+            const grid = document.getElementById('budgets-grid');
+            const computed = computeBudgetsStatus();
+
+            if (computed.length === 0) {
+                grid.innerHTML = `
+                    <div class="md:col-span-2 kawaii-card p-12 text-center">
+                        <div class="mx-auto mb-3 flex justify-center">
+                            <svg class="w-16 h-16" viewBox="0 0 48 48" fill="none">
+                                <path d="M9 28L13 11L21 17C23 16.4 25 16.4 27 17L35 11L39 28C39 36 32.5 39 24 39C15.5 39 9 36 9 28Z" fill="#FFFDFB" stroke="#8D7466" stroke-width="2.2" stroke-linejoin="round"/>
+                                <ellipse cx="18" cy="24" rx="2.2" ry="2.8" fill="#8D7466"/>
+                                <ellipse cx="30" cy="24" rx="2.2" ry="2.8" fill="#8D7466"/>
+                                <path d="M21 29Q22.5 31 24 29Q25.5 31 27 29" stroke="#8D7466" stroke-width="1.8" stroke-linecap="round"/>
+                                <ellipse cx="14" cy="28" rx="3" ry="1.8" fill="#FADAD8"/>
+                                <ellipse cx="34" cy="28" rx="3" ry="1.8" fill="#FADAD8"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-extrabold font-display text-cocoa-700 text-base">Bạn chưa thiết lập ngân sách nào</h4>
+                        <p class="text-sm text-cocoa-500 max-w-md mx-auto mt-1 mb-5 font-medium">Đặt giới hạn chi tiêu cho Ăn uống, Mua sắm hoặc Tổng chi tiêu tháng để kiểm soát dòng tiền thật nhẹ nhàng nhé!</p>
+                        <button onclick="openBudgetModal()" class="px-5 py-2.5 bg-cocoa-600 text-white text-sm font-extrabold rounded-2xl hover:bg-cocoa-700 transition">+ Tạo ngân sách đầu tiên</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = computed.map(b => `
+                <div class="kawaii-card p-5 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl ${b.bg} border border-cocoa-200/70 flex items-center justify-center shrink-0">
+                                    ${b.svg}
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <h3 class="font-extrabold font-display text-cocoa-700">${b.label}</h3>
+                                        ${b.statusBadge}
+                                    </div>
+                                    <p class="text-xs text-cocoa-400 font-semibold mt-0.5">Áp dụng: ${b.walletLabel}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openBudgetModal('${b.id}')" class="p-1.5 text-cocoa-400 hover:text-cocoa-700 hover:bg-cocoa-50 rounded-xl transition" title="Sửa">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                </button>
+                                <button onclick="confirmDeleteBudget('${b.id}')" class="p-1.5 text-cocoa-400 hover:text-peach-500 hover:bg-peach-50 rounded-xl transition" title="Xóa">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar with Cute Paw Marker -->
+                        <div class="mt-5 space-y-2">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-cocoa-500">Đã chi: <strong class="text-cocoa-700">${formatVND(b.spent)}</strong></span>
+                                <span class="text-cocoa-500">Hạn mức: <strong class="text-cocoa-700">${formatVND(b.limit)}</strong></span>
+                            </div>
+                            <div class="relative w-full h-3.5 bg-cocoa-100 rounded-full overflow-hidden p-0.5">
+                                <div class="h-full rounded-full transition-all duration-500 ${b.barColorClass}" style="width: ${Math.min(b.percent, 100)}%"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-extrabold ${b.percent > 100 ? 'text-peach-500' : 'text-cocoa-600'}">🐾 ${b.percent.toFixed(1)}%</span>
+                                <span class="font-extrabold ${b.remaining >= 0 ? 'text-matcha-600' : 'text-peach-500'}">
+                                    ${b.remaining >= 0 ? `Còn lại: ${formatVND(b.remaining)}` : `Vượt mức: ${formatVND(Math.abs(b.remaining))}`}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Spending Suggestion Footer -->
+                    <div class="pt-3 border-t border-cocoa-100 flex items-center justify-between text-xs">
+                        ${b.daysRemaining > 0 ? `
+                            <span class="text-cocoa-500 font-semibold">Còn <strong>${b.daysRemaining} ngày</strong> trong tháng</span>
+                            <span class="text-cocoa-700 font-bold bg-peach-50 border border-peach-100 px-3 py-1 rounded-xl">
+                                Nên chi tối đa: <strong class="text-cocoa-700">${formatVND(b.dailyAllowance)}/ngày</strong>
+                            </span>
+                        ` : `
+                            <span class="text-cocoa-400 font-semibold">Tháng ngân sách đã kết thúc</span>
+                            <span class="font-extrabold ${b.remaining >= 0 ? 'text-matcha-600' : 'text-peach-500'}">
+                                ${b.remaining >= 0 ? '♥ Đạt mục tiêu tiết kiệm' : 'Đã chi vượt kế hoạch'}
+                            </span>
+                        `}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 7D. WALLETS VIEW ---
+        function renderWalletsView() {
+            const grid = document.getElementById('wallets-grid');
+            if (appState.wallets.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 kawaii-card font-bold text-cocoa-500">Chưa có ví nào. Hãy tạo ví đầu tiên nhé!</div>`;
+                return;
+            }
+
+            grid.innerHTML = appState.wallets.map(w => {
+                const style = WALLET_STYLES[w.color] || WALLET_STYLES.cocoa;
+                const txCount = appState.transactions.filter(t => t.walletId === w.id || t.fromWalletId === w.id || t.toWalletId === w.id).length;
+                const typeIcon = WALLET_TYPE_ICONS[w.type] || WALLET_TYPE_ICONS.cash;
+
+                return `
+                    <div class="kawaii-card overflow-hidden flex flex-col justify-between group">
+                        <div class="bg-gradient-to-br ${style.gradient} p-5 text-white relative overflow-hidden">
+                            <!-- Decorative Cat Ears Silhouette -->
+                            <div class="absolute -right-2 -bottom-3 opacity-15 pointer-events-none">
+                                <svg class="w-20 h-20" viewBox="0 0 40 40" fill="none">
+                                    <path d="M6 23L9.5 8L17 13.5C19 13 21 13 23 13.5L30.5 8L34 23C34 30.5 28 33 20 33C12 33 6 30.5 6 23Z" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-extrabold tracking-wide bg-white/20 px-3 py-1 rounded-full backdrop-blur-sm flex items-center gap-1.5">
+                                    ${typeIcon}
+                                    <span>${WALLET_TYPE_LABELS[w.type] || 'Ví'}</span>
+                                </span>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="openWalletModal('${w.id}')" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/30 text-white transition" title="Sửa ví">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                    </button>
+                                    <button onclick="confirmDeleteWallet('${w.id}')" class="p-1.5 rounded-xl bg-white/15 hover:bg-rose-500 text-white transition" title="Xóa ví">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-extrabold font-display text-lg truncate">${w.name}</h3>
+                            <div class="text-2xl font-extrabold font-display tracking-tight mt-1">${formatVND(w.balance)}</div>
+                        </div>
+
+                        <div class="px-5 py-3.5 bg-white flex items-center justify-between text-xs">
+                            <span class="text-cocoa-400 font-bold">🐾 ${txCount} giao dịch</span>
+                            <button onclick="selectWalletAndViewTx('${w.id}')" class="font-extrabold text-cocoa-600 hover:text-peach-500 flex items-center gap-1 transition">
+                                <span>Xem lịch sử</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectWalletAndViewTx(walletId) {
+            appState.selectedWalletId = walletId;
+            document.getElementById('global-wallet-filter').value = walletId;
+            switchTab('transactions');
+        }
+
+        // ==================== 8. TRANSACTION CRUD & BALANCE SYNC ====================
+        function openTransactionModal(forceType = null, editTxId = null) {
+            if (appState.wallets.length === 0) {
+                showToast('Vui lòng tạo ít nhất 1 ví trước khi thêm giao dịch!', 'error');
+                switchTab('wallets');
+                return;
+            }
+
+            const form = document.getElementById('tx-form');
+            form.reset();
+            document.getElementById('tx-id').value = '';
+            document.getElementById('tx-date').value = getTodayStr();
+
+            const walletOptions = appState.wallets.map(w => `<option value="${w.id}">${w.name} (${formatVND(w.balance)})</option>`).join('');
+            document.getElementById('tx-wallet').innerHTML = walletOptions;
+            document.getElementById('tx-from-wallet').innerHTML = walletOptions;
+            document.getElementById('tx-to-wallet').innerHTML = walletOptions;
+
+            if (appState.wallets.length > 1) {
+                document.getElementById('tx-to-wallet').selectedIndex = 1;
+            }
+
+            if (appState.selectedWalletId !== 'all') {
+                document.getElementById('tx-wallet').value = appState.selectedWalletId;
+                document.getElementById('tx-from-wallet').value = appState.selectedWalletId;
+            }
+
+            if (editTxId) {
+                const tx = appState.transactions.find(t => t.id === editTxId);
+                if (!tx) return;
+                document.getElementById('tx-modal-title').textContent = 'Chỉnh sửa giao dịch';
+                document.getElementById('tx-id').value = tx.id;
+                setTxType(tx.type, tx.categoryId);
+                document.getElementById('tx-amount').value = Number(tx.amount).toLocaleString('vi-VN');
+                document.getElementById('tx-date').value = tx.date;
+                document.getElementById('tx-note').value = tx.note || '';
+
+                if (tx.type === 'transfer') {
+                    document.getElementById('tx-from-wallet').value = tx.fromWalletId;
+                    document.getElementById('tx-to-wallet').value = tx.toWalletId;
+                } else {
+                    document.getElementById('tx-wallet').value = tx.walletId;
+                }
+            } else {
+                document.getElementById('tx-modal-title').textContent = 'Thêm giao dịch mới';
+                setTxType(forceType || 'expense');
+            }
+
+            document.getElementById('transaction-modal').classList.remove('hidden');
+        }
+
+        function setTxType(type, preselectCategoryId = null) {
+            document.getElementById('tx-type').value = type;
+
+            const types = ['expense', 'income', 'transfer'];
+            const activeColors = {
+                expense: 'bg-white text-peach-500 shadow-sm border border-peach-200',
+                income: 'bg-white text-matcha-600 shadow-sm border border-matcha-100',
+                transfer: 'bg-white text-cocoa-700 shadow-sm border border-cocoa-200'
+            };
+
+            types.forEach(t => {
+                const btn = document.getElementById(`tx-type-btn-${t}`);
+                btn.className = `py-2 rounded-xl text-sm font-extrabold transition ${t === type ? activeColors[t] : 'text-cocoa-500 hover:text-cocoa-700'}`;
+            });
+
+            const standardWalletGroup = document.getElementById('tx-wallet-standard-group');
+            const transferWalletGroup = document.getElementById('tx-wallet-transfer-group');
+            const categoryGroup = document.getElementById('tx-category-group');
+
+            if (type === 'transfer') {
+                standardWalletGroup.classList.add('hidden');
+                transferWalletGroup.classList.remove('hidden');
+                categoryGroup.classList.add('hidden');
+            } else {
+                standardWalletGroup.classList.remove('hidden');
+                transferWalletGroup.classList.add('hidden');
+                categoryGroup.classList.remove('hidden');
+                renderCategoryPicker(type, preselectCategoryId);
+            }
+        }
+
+        function renderCategoryPicker(type, preselectId = null) {
+            const filteredCats = CATEGORIES.filter(c => c.type === type);
+            const grid = document.getElementById('tx-category-grid');
+            const selectedId = preselectId && filteredCats.some(c => c.id === preselectId)
+                ? preselectId
+                : filteredCats[0].id;
+
+            document.getElementById('tx-category').value = selectedId;
+
+            grid.innerHTML = filteredCats.map(cat => {
+                const isSelected = cat.id === selectedId;
+                return `
+                    <button type="button" onclick="selectTxCategory('${cat.id}')" data-cat-btn="${cat.id}"
+                        class="cat-pick-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 text-center transition ${isSelected ? 'border-peach-300 bg-peach-50 shadow-sm' : 'border-cocoa-100 hover:bg-cocoa-50/70'}">
+                        <div class="w-9 h-9 rounded-xl ${cat.bg} border border-cocoa-200/60 flex items-center justify-center mb-1">
+                            ${cat.svg}
+                        </div>
+                        <span class="text-[11px] font-bold text-cocoa-700 leading-tight line-clamp-1">${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectTxCategory(catId) {
+            document.getElementById('tx-category').value = catId;
+            document.querySelectorAll('.cat-pick-btn').forEach(btn => {
+                if (btn.dataset.catBtn === catId) {
+                    btn.className = 'cat-pick-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 text-center transition border-peach-300 bg-peach-50 shadow-sm';
+                } else {
+                    btn.className = 'cat-pick-btn flex flex-col items-center justify-center p-2.5 rounded-2xl border-2 text-center transition border-cocoa-100 hover:bg-cocoa-50/70';
+                }
+            });
+        }
+
+        function appendZeros(count) {
+            const input = document.getElementById('tx-amount');
+            let current = parseFormattedNumber(input.value);
+            if (current === 0) current = 1;
+            const updated = current * Math.pow(10, count);
+            input.value = updated.toLocaleString('vi-VN');
+        }
+
+        function addQuickAmount(delta) {
+            const input = document.getElementById('tx-amount');
+            const current = parseFormattedNumber(input.value);
+            input.value = (current + delta).toLocaleString('vi-VN');
+        }
+
+        function applyTransactionEffect(tx, multiplier = 1) {
+            const amt = Number(tx.amount) * multiplier;
+            if (tx.type === 'income') {
+                const w = appState.wallets.find(w => w.id === tx.walletId);
+                if (w) w.balance = Number(w.balance) + amt;
+            } else if (tx.type === 'expense') {
+                const w = appState.wallets.find(w => w.id === tx.walletId);
+                if (w) w.balance = Number(w.balance) - amt;
+            } else if (tx.type === 'transfer') {
+                const fromW = appState.wallets.find(w => w.id === tx.fromWalletId);
+                const toW = appState.wallets.find(w => w.id === tx.toWalletId);
+                if (fromW) fromW.balance = Number(fromW.balance) - amt;
+                if (toW) toW.balance = Number(toW.balance) + amt;
+            }
+        }
+
+        function saveTransaction(e) {
+            e.preventDefault();
+            const id = document.getElementById('tx-id').value;
+            const type = document.getElementById('tx-type').value;
+            const amount = parseFormattedNumber(document.getElementById('tx-amount').value);
+            const date = document.getElementById('tx-date').value;
+            const note = document.getElementById('tx-note').value.trim();
+
+            if (amount <= 0) {
+                showToast('Vui lòng nhập số tiền lớn hơn 0!', 'error');
+                return;
+            }
+
+            let newTx = {
+                id: id || 'tx_' + Date.now(),
+                type,
+                amount,
+                date,
+                note
+            };
+
+            if (type === 'transfer') {
+                const fromWalletId = document.getElementById('tx-from-wallet').value;
+                const toWalletId = document.getElementById('tx-to-wallet').value;
+                if (fromWalletId === toWalletId) {
+                    showToast('Ví nguồn và ví đích không được trùng nhau!', 'error');
+                    return;
+                }
+                newTx.fromWalletId = fromWalletId;
+                newTx.toWalletId = toWalletId;
+            } else {
+                newTx.walletId = document.getElementById('tx-wallet').value;
+                newTx.categoryId = document.getElementById('tx-category').value;
+            }
+
+            if (id) {
+                const oldIndex = appState.transactions.findIndex(t => t.id === id);
+                if (oldIndex !== -1) {
+                    applyTransactionEffect(appState.transactions[oldIndex], -1);
+                    appState.transactions[oldIndex] = newTx;
+                }
+            } else {
+                appState.transactions.push(newTx);
+            }
+
+            applyTransactionEffect(newTx, 1);
+
+            saveToStorage();
+            closeModal('transaction-modal');
+            renderAll();
+            showToast(id ? 'Đã cập nhật giao dịch!' : 'Meow~ Đã lưu giao dịch!', 'success');
+        }
+
+        function confirmDeleteTransaction(txId) {
+            showConfirmDialog(
+                'Xóa giao dịch',
+                'Bạn có chắc muốn xóa giao dịch này? Số dư của ví liên quan sẽ được tự động hoàn lại.',
+                () => {
+                    const idx = appState.transactions.findIndex(t => t.id === txId);
+                    if (idx !== -1) {
+                        applyTransactionEffect(appState.transactions[idx], -1);
+                        appState.transactions.splice(idx, 1);
+                        saveToStorage();
+                        renderAll();
+                        showToast('Đã xóa giao dịch và hoàn lại số dư ví.', 'success');
+                    }
+                }
+            );
+        }
+
+        // ==================== 9. WALLET CRUD ====================
+        function openWalletModal(editWalletId = null) {
+            document.getElementById('wallet-form').reset();
+            document.getElementById('wallet-id').value = '';
+            selectWalletColor('cocoa');
+
+            if (editWalletId) {
+                const w = appState.wallets.find(item => item.id === editWalletId);
+                if (!w) return;
+                document.getElementById('wallet-modal-title').textContent = 'Chỉnh sửa thông tin ví';
+                document.getElementById('wallet-balance-label').textContent = 'Điều chỉnh số dư hiện tại (VNĐ)';
+                document.getElementById('wallet-id').value = w.id;
+                document.getElementById('wallet-name').value = w.name;
+                document.getElementById('wallet-type').value = w.type;
+                document.getElementById('wallet-balance').value = Number(w.balance).toLocaleString('vi-VN');
+                selectWalletColor(w.color || 'cocoa');
+            } else {
+                document.getElementById('wallet-modal-title').textContent = 'Tạo ví mới';
+                document.getElementById('wallet-balance-label').textContent = 'Số dư ban đầu (VNĐ)';
+            }
+
+            document.getElementById('wallet-modal').classList.remove('hidden');
+        }
+
+        function selectWalletColor(color) {
+            document.getElementById('wallet-color').value = color;
+            document.querySelectorAll('#wallet-color-picker button').forEach(btn => {
+                if (btn.dataset.color === color) {
+                    btn.classList.add('ring-2', 'ring-offset-2', 'ring-cocoa-700');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-2', 'ring-cocoa-700');
+                }
+            });
+        }
+
+        function saveWallet(e) {
+            e.preventDefault();
+            const id = document.getElementById('wallet-id').value;
+            const name = document.getElementById('wallet-name').value.trim();
+            const type = document.getElementById('wallet-type').value;
+            const balance = parseFormattedNumber(document.getElementById('wallet-balance').value);
+            const color = document.getElementById('wallet-color').value;
+
+            if (!name) return;
+
+            if (id) {
+                const w = appState.wallets.find(item => item.id === id);
+                if (w) {
+                    w.name = name;
+                    w.type = type;
+                    w.balance = balance;
+                    w.color = color;
+                }
+            } else {
+                appState.wallets.push({
+                    id: 'w_' + Date.now(),
+                    name,
+                    type,
+                    balance,
+                    color
+                });
+            }
+
+            saveToStorage();
+            closeModal('wallet-modal');
+            renderAll();
+            showToast(id ? 'Đã cập nhật ví!' : 'Đã thêm ví mới xinh xắn!', 'success');
+        }
+
+        function confirmDeleteWallet(walletId) {
+            if (appState.wallets.length <= 1) {
+                showToast('Bạn cần giữ lại ít nhất 1 ví để quản lý tài chính!', 'error');
+                return;
+            }
+            const w = getWalletById(walletId);
+            showConfirmDialog(
+                `Xóa ví "${w.name}"`,
+                'Các giao dịch thuộc ví này vẫn được lưu trong lịch sử nhưng ví sẽ bị gỡ khỏi danh sách. Bạn chắc chắn muốn xóa?',
+                () => {
+                    appState.wallets = appState.wallets.filter(item => item.id !== walletId);
+                    if (appState.selectedWalletId === walletId) {
+                        appState.selectedWalletId = 'all';
+                    }
+                    saveToStorage();
+                    renderAll();
+                    showToast('Đã xóa ví thành công.', 'success');
+                }
+            );
+        }
+
+        // ==================== 10. BUDGET CRUD ====================
+        function openBudgetModal(editBudgetId = null) {
+            document.getElementById('budget-form').reset();
+            document.getElementById('budget-id').value = '';
+
+            const catSelect = document.getElementById('budget-category');
+            catSelect.innerHTML = `<option value="all_expenses">🐾 Tổng tất cả chi tiêu trong tháng</option>`;
+            CATEGORIES.filter(c => c.type === 'expense').forEach(c => {
+                catSelect.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+            });
+
+            const walletSelect = document.getElementById('budget-wallet');
+            walletSelect.innerHTML = `<option value="all">🌐 Tất cả ví</option>`;
+            appState.wallets.forEach(w => {
+                walletSelect.innerHTML += `<option value="${w.id}">${w.name}</option>`;
+            });
+
+            if (editBudgetId) {
+                const b = appState.budgets.find(item => item.id === editBudgetId);
+                if (!b) return;
+                document.getElementById('budget-modal-title').textContent = 'Chỉnh sửa ngân sách';
+                document.getElementById('budget-id').value = b.id;
+                catSelect.value = b.categoryId;
+                walletSelect.value = b.walletId;
+                document.getElementById('budget-amount').value = Number(b.amount).toLocaleString('vi-VN');
+            } else {
+                document.getElementById('budget-modal-title').textContent = 'Thiết lập ngân sách mới';
+            }
+
+            document.getElementById('budget-modal').classList.remove('hidden');
+        }
+
+        function setBudgetPreset(val) {
+            document.getElementById('budget-amount').value = val.toLocaleString('vi-VN');
+        }
+
+        function saveBudget(e) {
+            e.preventDefault();
+            const id = document.getElementById('budget-id').value;
+            const categoryId = document.getElementById('budget-category').value;
+            const walletId = document.getElementById('budget-wallet').value;
+            const amount = parseFormattedNumber(document.getElementById('budget-amount').value);
+
+            if (amount <= 0) {
+                showToast('Hạn mức ngân sách phải lớn hơn 0!', 'error');
+                return;
+            }
+
+            if (id) {
+                const b = appState.budgets.find(item => item.id === id);
+                if (b) {
+                    b.categoryId = categoryId;
+                    b.walletId = walletId;
+                    b.amount = amount;
+                }
+            } else {
+                const existing = appState.budgets.find(b => b.categoryId === categoryId && b.walletId === walletId);
+                if (existing) {
+                    existing.amount = amount;
+                    showToast('Đã cập nhật hạn mức cho ngân sách hiện có!', 'success');
+                } else {
+                    appState.budgets.push({
+                        id: 'b_' + Date.now(),
+                        categoryId,
+                        walletId,
+                        amount
+                    });
+                    showToast('Đã tạo ngân sách mới!', 'success');
+                }
+            }
+
+            saveToStorage();
+            closeModal('budget-modal');
+            renderAll();
+        }
+
+        function confirmDeleteBudget(budgetId) {
+            showConfirmDialog(
+                'Xóa ngân sách',
+                'Bạn có chắc chắn muốn xóa mục theo dõi ngân sách này?',
+                () => {
+                    appState.budgets = appState.budgets.filter(b => b.id !== budgetId);
+                    saveToStorage();
+                    renderAll();
+                    showToast('Đã xóa ngân sách.', 'success');
+                }
+            );
+        }
+
+        // ==================== 11. BACKUP, EXPORT & RESET ====================
+        function exportJSON() {
+            const dataStr = JSON.stringify({
+                app: 'MoneyFlow VN Kawaii',
+                exportedAt: new Date().toISOString(),
+                wallets: appState.wallets,
+                transactions: appState.transactions,
+                budgets: appState.budgets
+            }, null, 2);
+
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `MoneyFlow_ViMeo_Backup_${getTodayStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã tải xuống tệp sao lưu JSON!', 'success');
+        }
+
+        function exportCSV() {
+            let csv = '\uFEFFNgày,Loại giao dịch,Danh mục,Ví / Nguồn tiền,Ví đích,Số tiền (VNĐ),Ghi chú\n';
+
+            const sorted = [...appState.transactions].sort((a, b) => b.date.localeCompare(a.date));
+            sorted.forEach(tx => {
+                const typeLabel = tx.type === 'income' ? 'Thu nhập' : (tx.type === 'expense' ? 'Chi tiêu' : 'Chuyển ví');
+                const catLabel = tx.type === 'transfer' ? 'Chuyển nội bộ' : getCategoryById(tx.categoryId).name;
+                const wFrom = tx.type === 'transfer' ? getWalletById(tx.fromWalletId).name : getWalletById(tx.walletId).name;
+                const wTo = tx.type === 'transfer' ? getWalletById(tx.toWalletId).name : '';
+                const safeNote = `"${(tx.note || '').replace(/"/g, '""')}"`;
+
+                csv += `${tx.date},"${typeLabel}","${catLabel}","${wFrom}","${wTo}",${tx.amount},${safeNote}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `MoneyFlow_SoGiaoDich_${getTodayStr()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất tệp CSV mở chuẩn trên Excel!', 'success');
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!Array.isArray(parsed.wallets) || !Array.isArray(parsed.transactions)) {
+                        throw new Error('Cấu trúc tệp không hợp lệ');
+                    }
+                    appState.wallets = parsed.wallets;
+                    appState.transactions = parsed.transactions;
+                    appState.budgets = parsed.budgets || [];
+                    appState.selectedWalletId = 'all';
+                    saveToStorage();
+                    renderAll();
+                    showToast('Khôi phục dữ liệu thành công!', 'success');
+                } catch (err) {
+                    showToast('Tệp JSON không hợp lệ hoặc bị lỗi!', 'error');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmResetSample() {
+            showConfirmDialog(
+                'Nạp lại dữ liệu mẫu',
+                'Hành động này sẽ thay thế dữ liệu hiện tại bằng bộ dữ liệu mẫu tiếng Việt ban đầu. Bạn có muốn tiếp tục?',
+                () => {
+                    const sample = generateSampleData();
+                    appState.wallets = sample.wallets;
+                    appState.transactions = sample.transactions;
+                    appState.budgets = sample.budgets;
+                    appState.selectedWalletId = 'all';
+                    appState.selectedMonth = getCurrentMonthStr();
+                    document.getElementById('global-month-filter').value = appState.selectedMonth;
+                    saveToStorage();
+                    renderAll();
+                    showToast('Đã khôi phục dữ liệu mẫu!', 'success');
+                }
+            );
+        }
+
+        function confirmClearAllData() {
+            showConfirmDialog(
+                'Xóa sạch toàn bộ dữ liệu',
+                'Tất cả giao dịch và ngân sách sẽ bị xóa trắng để bạn bắt đầu ghi chép mới từ đầu (giữ lại 1 ví Mèo Tiền Mặt 0đ). Bạn chắc chắn chứ?',
+                () => {
+                    appState.wallets = [
+                        { id: 'w_default', name: 'Ví Mèo Tiền Mặt', type: 'cash', balance: 0, color: 'cocoa' }
+                    ];
+                    appState.transactions = [];
+                    appState.budgets = [];
+                    appState.selectedWalletId = 'all';
+                    saveToStorage();
+                    renderAll();
+                    showToast('Đã làm mới toàn bộ dữ liệu!', 'success');
+                }
+            );
+        }
+
+        // ==================== 12. UI HELPERS (MODALS & TOASTS) ====================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function showConfirmDialog(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+            const cleanup = () => {
+                modal.classList.add('hidden');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+            };
+
+            okBtn.onclick = () => {
+                cleanup();
+                onConfirm();
+            };
+            cancelBtn.onclick = cleanup;
+
+            modal.classList.remove('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error' ? 'bg-peach-500 text-white' : 'bg-cocoa-700 text-white';
+            const badgeIcon = type === 'error' ? '😿' : '🐾';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-lg border border-white/20 flex items-center gap-2.5 text-sm font-bold pointer-events-auto transform transition-all duration-300 translate-y-0 opacity-100`;
+            toast.innerHTML = `
+                <span class="text-base">${badgeIcon}</span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
